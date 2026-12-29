@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khu vườn ý tưởng – Hạt Dẻ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9EF;--ink:#5C4333;--nut:#D08A52;--line:#F1E2CC;--soft:#FFF0DC;--ol:#6C3018;--leaf:#8CC79A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+main{max-width:1080px;margin:0 auto;padding:18px 18px 50px}
+.back{font-size:14px;font-weight:600;color:var(--nut);text-decoration:none}
+.banner{position:relative;margin-top:8px;border:2px solid var(--line);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px 22px;background:#FFFBEA}
+.banner::before{content:"";position:absolute;inset:0;background:url(img/village.webp) 6% 46%/200% auto no-repeat;opacity:.2}
+.banner>*{position:relative}
+.banner h1{font-size:clamp(30px,4.6vw,46px);color:var(--nut)}
+.banner p{margin:4px 0 0;max-width:34em}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 10px}
+.tabs{display:flex;gap:4px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px}
+.tabs button{font:600 14px "Be Vietnam Pro",system-ui,sans-serif;border:0;background:none;border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ol)}
+.tools .sp{flex:1}
+.bed{background:linear-gradient(#C9E6B9,#B5DBA3);border:2px solid var(--ol);border-radius:30px;padding:22px 16px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px;min-height:260px;position:relative}
+.plant{background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-align:center;padding:4px;border-radius:18px;transition:transform .2s}
+.plant:hover,.plant:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.35)}
+.plant:focus-visible{outline:3px solid #E8B04E}
+.plant svg{width:120px;height:120px;display:block;margin:0 auto}
+.plant .pt{font-weight:600;font-size:14px;line-height:1.3;margin-top:2px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plant .ps{font-size:12px;margin-top:3px}
+.plant.archived{opacity:.55}
+.sway{transform-origin:60px 100px;animation:sway 3.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.empty{grid-column:1/-1;text-align:center;padding:10px}
+.empty .masc{margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:10px;opacity:.85}
+.lock{text-align:center;padding:30px 10px}.lock .masc{margin:0 auto}
+.bar{height:12px;border-radius:99px;background:var(--soft);border:2px solid var(--ol);overflow:hidden;margin:6px auto;max-width:360px}.bar i{display:block;height:100%;background:var(--leaf);transition:width .4s}
+/* modal chi tiết */
+.dt-head{display:flex;gap:12px;align-items:center}
+.dt-head svg{width:86px;height:86px;flex:none}
+.dt-cat{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--nut)}
+.ms{list-style:none;padding:0;margin:10px 0}
+.ms li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ms input[type=checkbox]{width:22px;height:22px;accent-color:#3E7D52;flex:none}
+.ms .mt{flex:1;font-size:15px}.ms li.done .mt{text-decoration:line-through;opacity:.6}
+.ms .mi{flex:1;font:15px "Be Vietnam Pro",system-ui,sans-serif;border:2px solid var(--line);border-radius:10px;padding:4px 8px;color:var(--ink)}
+.icon{background:none;border:0;cursor:pointer;font-size:15px;padding:4px;opacity:.7}.icon:hover{opacity:1}
+.fld{display:block;margin:10px 0 0;font-weight:600;font-size:14px}
+.fld input,.fld textarea{display:block;width:100%;margin-top:4px;font:15px "Be Vietnam Pro",system-ui,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink);background:#fff}
+.fld input:focus,.fld textarea:focus,.ms .mi:focus{outline:none;border-color:var(--ol)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cats button{font:600 13px "Be Vietnam Pro",system-ui,sans-serif;border:2px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+.cats button[aria-pressed=true]{border-color:var(--ol);background:var(--soft)}
+.hint{display:flex;gap:10px;align-items:center;background:#FFFBEA;border:2px solid #F6E2A6;border-radius:14px;padding:8px 12px;font-size:14px;margin-top:10px}
+.hint .masc{flex:none}
+.err{color:#B4462E;font-size:13px;margin-top:4px;min-height:1em}
+.demo{display:inline-block;font-size:11px;font-weight:600;background:#FDE7C6;border:1.5px solid #E8B04E;border-radius:99px;padding:0 8px}
+.stepper{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}.stepper i{width:26px;height:6px;border-radius:9px;background:var(--line)}.stepper i.on{background:var(--nut)}
+@media(max-width:600px){.banner{grid-template-columns:1fr;text-align:center}.banner .masc{margin:0 auto}.bed{grid-template-columns:repeat(2,1fr)}.plant svg{width:100px;height:100px}}
+</style></head><body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="sitenav"><div class="sn-in">
+<a class="sn-brand" href="index.html" aria-label="Hạt Dẻ, về trang chủ"><img src="img/tuyet_voi.webp" alt="" width="36" height="36"><span>Hạt Dẻ</span></a>
+<nav class="sn-main" aria-label="Điều hướng chính">
+<a href="index.html" data-p="home"><i>🏠</i><span>Nhà Hạt Dẻ</span></a><a href="world.html" data-p="world" aria-current="page"><i>🗺</i><span>Khám phá</span></a><a href="mission.html" data-p="talk"><i>💬</i><span>Trò chuyện</span></a><a href="collection.html" data-p="collection"><i>🎒</i><span>Bộ sưu tập</span></a>
+</nav>
+<div class="sn-right">
+<a class="hd-chip" href="collection.html#wallet" title="Ví hạt dẻ"><span aria-hidden="true">🌰</span><b id="hdAc">0</b><span class="sr"> hạt dẻ</span></a>
+<a class="hd-chip lv" href="collection.html#missions" title="Cấp độ"><span aria-hidden="true">⭐</span><b id="hdLv">Cấp 1</b></a>
+<details class="sn-more"><summary aria-label="Về Hạt Dẻ">Về Hạt Dẻ</summary><div class="sn-menu"><a href="limits.html" data-p="limits">🤔 Hạt Dẻ chưa giỏi</a><a href="character.html" data-p="character">🎨 Hồ sơ nhân vật</a><a href="behind.html" data-p="behind">🌰 Behind the Acorn</a></div></details>
+<button class="hd-set" id="hdSet" aria-label="Cài đặt">⚙️</button>
+</div>
+</div></header>
+<div id="pbar" class="pbar" data-where="garden"></div>
+<style>
+/* ===== Hạt Dẻ design tokens (dùng chung mọi trang) ===== */
+:root{color-scheme:light;--hd-bg:#FFF9EF;--hd-paper:#FFFDF8;--hd-ink:#5C4333;--hd-nut:#D08A52;--hd-caramel:#CC8448;--hd-ol:#6C3018;--hd-line:#F1E2CC;--hd-soft:#FFF0DC;--hd-yellow:#FFF4D6;--hd-gold:#E8B04E;--hd-leaf:#8CC79A;--hd-leafd:#3E7D52;--hd-peach:#F7A38E;
+ --hd-r-s:12px;--hd-r-m:18px;--hd-r-l:26px;--hd-shadow:0 4px 0 rgba(108,48,24,.12);--hd-s1:6px;--hd-s2:12px;--hd-s3:18px;--hd-s4:28px}
+body{background-color:var(--hd-bg);background-image:radial-gradient(rgba(204,132,72,.07) 1px,transparent 1.2px);background-size:18px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:4px;background:#fff;padding:6px 12px;border-radius:99px;z-index:99}.skip:focus{left:8px}
+.sitenav{background:#fff;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;position:relative;z-index:20}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 14px}
+.sitenav .sn-brand{display:flex;align-items:center;gap:6px;font:800 22px "Baloo 2",system-ui;color:var(--hd-nut);text-decoration:none;flex:none}
+.sitenav .sn-brand img{object-fit:contain}
+.sitenav a{color:var(--hd-ink);text-decoration:none}
+.sn-main{display:flex;gap:4px;margin-left:18px}
+.sn-main a{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;padding:7px 13px;border-radius:99px;border:2px solid transparent;white-space:nowrap}
+.sn-main a i{font-style:normal}
+.sn-main a:hover{background:var(--hd-soft)}
+.sitenav a[aria-current]{border-color:var(--hd-ol)!important;background:var(--hd-soft)}
+.sn-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hd-chip{display:inline-flex;align-items:center;gap:5px;background:var(--hd-yellow);border:2px solid var(--hd-line);border-radius:99px;padding:3px 11px;font:800 16px "Baloo 2",system-ui}
+.hd-chip:hover{border-color:var(--hd-ol)}
+.hd-chip.lv{background:#EAF5EC}
+.hd-set{font-size:18px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:38px;height:38px;cursor:pointer;line-height:1}
+.hd-set:hover{border-color:var(--hd-ol)}
+.sn-more{position:relative}
+.sn-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:13.5px;padding:7px 10px;border-radius:99px;opacity:.8;white-space:nowrap}
+.sn-more summary::-webkit-details-marker{display:none}
+.sn-more summary::after{content:" ▾"}
+.sn-more summary:hover{background:var(--hd-soft)}
+.sn-menu{position:absolute;right:0;top:110%;background:#fff;border:2px solid var(--hd-ol);border-radius:16px;padding:6px;display:grid;min-width:210px;box-shadow:var(--hd-shadow);z-index:30}
+.sn-menu a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;border:2px solid transparent}
+.sn-menu a:hover{background:var(--hd-soft)}
+.pbar{position:sticky;top:0;z-index:15;background:#FFF4E2;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;color:var(--hd-ink)}
+.pbar .pb-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 14px}
+.pb-where{font-weight:600}
+.pb-next{margin-left:auto;color:#fff!important;background:var(--hd-nut);border:2px solid var(--hd-ol);border-radius:99px;padding:3px 14px;text-decoration:none;font-weight:600}
+.pb-next b{font-weight:800}
+.pb-next:hover{filter:brightness(1.05)}
+input,textarea,select{background-color:#fff;color:var(--hd-ink);color-scheme:light}
+input::placeholder,textarea::placeholder{color:#A8907C;opacity:1}
+/* ===== Toast phần thưởng ===== */
+.gtoast{position:fixed;inset:auto auto 22px 50%;margin:0;border:0;overflow:visible;transform:translateX(-50%) translateY(10px);background:var(--hd-ol);color:#fff;font:600 14px "Be Vietnam Pro",system-ui;border-radius:99px;padding:5px 16px 5px 6px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;pointer-events:none;max-width:92vw;display:flex;align-items:center;gap:8px}
+.gtoast img{background:#fff;border-radius:50%;object-fit:contain}
+.gtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== Nút, thẻ, modal dùng chung ===== */
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14.5px "Be Vietnam Pro",system-ui;background:#fff;color:var(--hd-ink);border:2px solid var(--hd-ol);border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.ui-btn:hover{transform:translateY(-1px);background:var(--hd-soft)}
+.ui-btn.main{background:var(--hd-nut);color:#fff}.ui-btn.main:hover{background:var(--hd-caramel)}
+.ui-btn.leaf{background:var(--hd-leaf);color:#fff}
+.ui-btn.ghost{border-color:transparent;background:none;text-decoration:underline;opacity:.8}
+.ui-btn.warn{background:#F7A38E;color:#fff}
+.ui-btn:disabled{opacity:.5;cursor:default;transform:none}
+.ui-btn:focus-visible,.sn-main a:focus-visible,.hd-chip:focus-visible,.hd-set:focus-visible{outline:3px solid var(--hd-gold);outline-offset:2px}
+.ui-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ui-card{background:#fff;border:2px solid var(--hd-line);border-radius:var(--hd-r-l);padding:var(--hd-s3)}
+.ui-modal{margin:auto;inset:0;border:2px solid var(--hd-ol);border-radius:26px;padding:22px 22px 20px;max-width:620px;width:calc(100% - 28px);color:var(--hd-ink);background:var(--hd-paper);font-family:"Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 0 rgba(108,48,24,.15);max-height:88vh;overflow:auto}
+.ui-modal.ui-sm{max-width:440px}
+.ui-modal::backdrop{background:rgba(92,67,51,.4)}
+.ui-modal h2{font:800 26px/1.15 "Baloo 2",system-ui;margin:0 0 6px}
+.ui-x{position:absolute;right:12px;top:10px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;color:var(--hd-ink)}
+.ui-cele,.ob{text-align:center}
+.ui-cele p,.ob p{margin:4px 0 0}
+.ob-art{height:190px;display:grid;place-items:center}
+.ob-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.ob-dots i{width:28px;height:6px;border-radius:9px;background:var(--hd-line)}.ob-dots i.on{background:var(--hd-nut)}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--hd-line)}
+.set-row small{opacity:.75}.set-row a{color:var(--hd-nut)}
+.set-note{font-size:13px;background:var(--hd-yellow);border-radius:12px;padding:8px 12px;margin:12px 0 0}
+.ui-switch{position:relative;width:48px;height:28px;flex:none}.ui-switch input{opacity:0;width:0;height:0}
+.ui-switch span{position:absolute;inset:0;border-radius:99px;background:var(--hd-line);border:2px solid var(--hd-ol);cursor:pointer}
+.ui-switch span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--hd-ol);transition:left .2s}
+.ui-switch input:checked+span{background:var(--hd-leaf)}.ui-switch input:checked+span::after{left:21px}
+.ui-switch input:focus-visible+span{outline:3px solid var(--hd-gold)}
+/* ===== Mascot component ===== */
+.masc{object-fit:contain;display:block;transition:opacity .16s,transform .16s}
+.masc.swap{opacity:0;transform:scale(.94)}
+.masc.float{animation:hdFloat 4s ease-in-out infinite}
+.masc.bounce{animation:hdBounce .9s ease-in-out 2}
+@keyframes hdFloat{50%{transform:translateY(-8px)}}
+@keyframes hdBounce{30%{transform:translateY(-14px) scale(1.03)}60%{transform:translateY(0)}}
+/* ===== Điều hướng đáy trên điện thoại ===== */
+@media(max-width:760px){
+ body{padding-bottom:74px}
+ .sn-main{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#fff;border-top:2px solid var(--hd-line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(108,48,24,.05)}
+ .sn-main a{flex-direction:column;gap:0;font-size:11.5px;padding:4px 2px;border-radius:14px;justify-content:center}
+ .sn-main a i{font-size:21px;line-height:1.2}
+ .sitenav .sn-brand span,.sn-more{display:none}
+ .pb-where{display:none}.pb-next{margin-left:0;flex:1 1 100%;text-align:center;font-size:12.5px;padding:3px 10px}
+ .gtoast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+</style>
+
+<main id="main">
+<a class="back" href="world.html#garden">← Về bản đồ làng</a>
+<div class="banner"><img class="masc float" src="img/gieo_mam.webp" width="120" height="120" alt="Hạt Dẻ đang gieo mầm"><div><h1>Khu vườn ý tưởng</h1>
+<p>Mỗi ý tưởng là một hạt giống. Làm xong một bước, cây lớn thêm một chút.</p></div></div>
+<div id="app"></div>
+</main>
+<script src="progress.js"></script>
+<script src="ai.js"></script>
+<script>
+/* Hạt Dẻ: các pose (ảnh) – chip(o) giữ API cũ, trả về <svg> chứa ảnh pose phù hợp */
+function poseOf(o){
+  if(o.pose)return o.pose;
+  const e=o.extra;
+  if(e==='question')return 'hum';
+  if(e==='sweat'&&o.eyes==='closed')return 'xin_loi';
+  if(e==='sweat')return 'a';
+  if(o.stuffed)return 'ngon_qua';
+  if(o.arms==='chin')return 'nghi';
+  if(e==='connect')return 'o';
+  if(e==='sprout')return 'gieo_mam';
+  if(e==='glass')return 'kham_pha';
+  if(e==='waves')return 'hmm';
+  if(e==='confetti')return 'yeah';
+  if(e==='heart')return 'yeu_ban';
+  if(o.eyes==='wink')return 'peek';
+  if(o.arms==='fists')return 'co_len';
+  if(o.arms==='wave')return 'hi';
+  if(o.arms==='acorn')return 'cam_on';
+  if(e==='sparkle')return 'tuyet_voi';
+  if(o.eyes==='happy')return 'tu_hao';
+  return 'cam_on';
+}
+const POSE_ALT={tuyet_voi:'Hạt Dẻ reo “Tuyệt vời!”',cam_on:'Hạt Dẻ ôm hạt dẻ cảm ơn',hum:'Hạt Dẻ ngó lên tò mò',di_thoi:'Hạt Dẻ chạy đi',co_nhe:'Hạt Dẻ cầm cờ',ok:'Hạt Dẻ ra dấu OK',xin_loi:'Hạt Dẻ cúi đầu xin lỗi',de_thuong:'Hạt Dẻ thích thú',o:'Hạt Dẻ ngạc nhiên “Ô!”',a:'Hạt Dẻ bối rối, không chắc',co_len:'Hạt Dẻ cổ vũ',ngu:'Hạt Dẻ ngủ',hmph:'Hạt Dẻ dỗi',huhu:'Hạt Dẻ khóc',thich_qua:'Hạt Dẻ thích quá',nghi:'Hạt Dẻ suy nghĩ bên laptop',kham_pha:'Hạt Dẻ đội mũ cầm bản đồ',peek:'Hạt Dẻ nấp sau cột',yeah:'Hạt Dẻ ăn mừng',yeu_ban:'Hạt Dẻ ôm trái tim',gieo_mam:'Hạt Dẻ trồng mầm cây',ngon_qua:'Hạt Dẻ ăn hạt',hmm:'Hạt Dẻ đang ngẫm',tu_hao:'Hạt Dẻ tự hào',hi:'Hạt Dẻ chào từ bụi cây'};
+function chip(o={}){
+  const p=poseOf(o);
+  return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.label||POSE_ALT[p]||'Hạt Dẻ'}"><image href="img/${p}.webp" x="0" y="0" width="240" height="240" preserveAspectRatio="xMidYMid meet"/></svg>`;
+}
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+let tab='growing';
+function plantSVG(st,seed){
+  const OL='#6C3018',r=(seed||'x').charCodeAt(0)%3,fl=['#F6A5B8','#FFE49A','#F7A38E'][r];
+  const soil=`<ellipse cx="60" cy="104" rx="40" ry="11" fill="#A9744A" stroke="${OL}" stroke-width="3"/><ellipse cx="60" cy="101" rx="30" ry="6" fill="#8A5A2E"/>`;
+  const leaf=(x,y,s,flip)=>`<path transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})" d="M0 0c-4-14-22-16-28-8 6 12 18 14 28 8z" fill="#8CC79A" stroke="${OL}" stroke-width="${2.6/s}"/>`;
+  let p='';
+  if(st===0)p=`<g transform="translate(60 92)"><path d="M-11 0c0 14 7 18 11 18s11-4 11-18z" fill="#E8B04E" stroke="${OL}" stroke-width="3"/><path d="M-14 0c1-9 27-9 28 0z" fill="#A9744A" stroke="${OL}" stroke-width="3"/><path d="M0-6v-5" stroke="${OL}" stroke-width="3" stroke-linecap="round"/></g>`;
+  if(st===1)p=`<g class="sway"><path d="M60 100V78" stroke="${OL}" stroke-width="3.4" stroke-linecap="round"/>${leaf(60,82,.8)}${leaf(60,82,.8,1)}</g>`;
+  if(st===2)p=`<g class="sway"><path d="M60 100V44" stroke="${OL}" stroke-width="3.6" stroke-linecap="round"/>${leaf(60,86,1)}${leaf(60,74,1,1)}${leaf(60,60,.9)}${leaf(60,50,.8,1)}<circle cx="60" cy="40" r="6" fill="#B5DBA3" stroke="${OL}" stroke-width="2.6"/></g>`;
+  if(st===3)p=`<g class="sway"><path d="M60 100V44" stroke="${OL}" stroke-width="3.6" stroke-linecap="round"/>${leaf(60,86,1)}${leaf(60,72,1,1)}${leaf(60,58,.85)}
+    <g transform="translate(60 34)">${[0,72,144,216,288].map(a=>`<ellipse rx="9" ry="13" transform="rotate(${a}) translate(0 -12)" fill="${fl}" stroke="${OL}" stroke-width="2.6"/>`).join('')}<circle r="8" fill="#FFE49A" stroke="${OL}" stroke-width="2.6"/></g>
+    <g fill="#FFE49A" stroke="${OL}" stroke-width="1.6"><path d="M22 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M96 20l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></g></g>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${soil}${p}</svg>`;
+}
+function render(){
+  const app=$('#app'),gp=P[1];
+  if(!isOpen(gp)){const pc=Math.round(needProg(gp)*100);
+    app.innerHTML=`<div class="ui-card lock">${mascot('apologizing',120)}<h2>Khu vườn chưa mở</h2><p>Cần <b>10 🌰</b> để mở. Bạn đang có <b>${G.ac} 🌰</b>.</p><div class="bar"><i style="width:${pc}%"></i></div>
+     <p style="font-size:14px">Làm quen với Hạt Dẻ (+10 🌰) hoặc hoàn thành nhiệm vụ ở Thư viện (+15 🌰) là mở được ngay.</p>
+     <div class="ui-row">${G.onboarded?'':'<a class="ui-btn main" href="index.html#hello">👋 Làm quen với Hạt Dẻ</a>'}<a class="ui-btn" href="world.html#lib">📚 Tới Thư viện</a></div></div>`;return}
+  const cnt={growing:0,bloomed:0,archived:0};G.ideas.forEach(i=>cnt[i.status]++);
+  const list=G.ideas.filter(i=>i.status===tab);
+  app.innerHTML=`<div class="tools"><button class="ui-btn main" id="newB">🌱 Gieo hạt mới</button><span class="sp"></span>
+   <div class="tabs" role="tablist">${[['growing','🪴 Đang lớn'],['bloomed','🌸 Đã nở hoa'],['archived','📦 Lưu trữ']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l} (${cnt[k]})</button>`).join('')}</div></div>
+   <div class="bed">${list.length?list.map(i=>{const st=ideaStage(i),d=i.ms.filter(m=>m.done).length;
+     return `<button class="plant ${i.status}" data-id="${i.id}" aria-label="${esc(i.title)}: ${STAGE[st][0]}, ${d}/${i.ms.length} bước">${plantSVG(st,i.id.slice(-1))}<div class="pt">${esc(i.title)}</div><div class="ps">${STAGE[st][2]} ${STAGE[st][0]} · ${d}/${i.ms.length} bước</div></button>`}).join('')
+    :`<div class="empty">${mascot(tab==='growing'?'waiting':'peek',120)}<p><b>${tab==='growing'?'Khu vườn đang chờ những ý tưởng đầu tiên của bạn.':tab==='bloomed'?'Chưa có cây nào nở hoa.':'Chưa có ý tưởng nào được cất vào kho.'}</b></p>${tab==='growing'?'<button class="ui-btn main" id="newB2">🌱 Gieo hạt đầu tiên</button>':''}</div>`}</div>
+   <div class="legend">${STAGE.map((s,i)=>`<span>${s[2]} <b>${s[0]}</b>: ${['ý tưởng mới gieo','xong bước đầu tiên','xong từ 2 bước','xong mọi bước'][i]}</span>`).join('')}</div>`;
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+  app.querySelectorAll('.plant').forEach(b=>b.onclick=()=>detail(b.dataset.id));
+  ['#newB','#newB2'].forEach(s=>{const b=app.querySelector(s);if(b)b.onclick=newIdea});
+}
+/* ---------- Gieo hạt mới: 3 bước ---------- */
+function newIdea(){
+  if(!isOpen(P[1]))return;
+  let st=0,data={title:'',why:'',cat:'Dự án',ms:[]};
+  const CATS=['Học tập','Nội dung','Dự án','Kinh doanh','Khác'];
+  const d=modal(`<div id="nw"></div>`,{onClose:()=>{if(location.hash==='#new')history.replaceState(null,'','garden.html')}});
+  const box=d.querySelector('#nw');
+  const draw=()=>{
+    const dots=`<div class="stepper" aria-label="Bước ${st+1}/3">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+    if(st===0){box.innerHTML=`${dots}<h2>🌰 Hạt giống mới</h2><p style="margin:0">Chưa cần hoàn hảo đâu.</p>
+      <label class="fld">Ý tưởng<input id="fT" maxlength="90" value="${esc(data.title)}" placeholder="VD: Làm podcast về du học"></label><div class="err" id="eT"></div>
+      <label class="fld">Nó giải quyết chuyện gì, cho ai? <span style="font-weight:400;opacity:.7">(không bắt buộc)</span><textarea id="fW" rows="2" maxlength="200" placeholder="VD: Giúp sinh viên năm cuối hiểu quy trình xin học bổng">${esc(data.why)}</textarea></label>
+      <div class="fld">Loại ý tưởng<div class="cats">${CATS.map(c=>`<button type="button" aria-pressed="${data.cat===c}" data-c="${c}">${c}</button>`).join('')}</div></div>
+      <div class="ui-row"><button class="ui-btn main" id="go1">Tiếp: Hạt Dẻ giúp sắp xếp →</button></div>`;
+      box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{data.cat=b.dataset.c;box.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+      box.querySelector('#fT').focus();
+      box.querySelector('#go1').onclick=()=>{data.title=box.querySelector('#fT').value.trim();data.why=box.querySelector('#fW').value.trim();
+        if(data.title.length<3){box.querySelector('#eT').textContent='Viết ít nhất vài chữ để gọi tên ý tưởng nhé.';return}
+        st=1;box.innerHTML=`${dots.replace('<i class="">','<i class="on">')}<div style="text-align:center;padding:20px 0">${mascot('working',120,'float')}<p>Hạt Dẻ đang sắp xếp ý tưởng của bạn…</p></div>`;
+        setTimeout(()=>{const c=HatDeAI.concept(data.title+' '+data.why);data.ms=c.steps.slice();draw()},700)};
+    }
+    if(st===1){box.innerHTML=`${dots}<h2>🪴 Các bước để ý tưởng lớn lên</h2>
+      <div class="hint">${mascot('thinking',48)}<span>Gợi ý theo khung mẫu <span class="demo">demo</span>, sửa thoải mái nhé. Nên có từ 3 bước.</span></div>
+      <ul class="ms" id="msl">${data.ms.map((m,i)=>`<li><span>${i+1}.</span><input class="mi" data-i="${i}" maxlength="120" value="${esc(m)}" aria-label="Bước ${i+1}"><button class="icon" data-del="${i}" aria-label="Xoá bước ${i+1}">✕</button></li>`).join('')}</ul>
+      ${data.ms.length<6?'<button class="ui-btn" id="addS">+ Thêm bước</button>':''}<div class="err" id="eS"></div>
+      <div class="ui-row"><button class="ui-btn ghost" id="bk">← Quay lại</button><button class="ui-btn main" id="go2">Gieo hạt 🌱</button></div>`;
+      const sync=()=>box.querySelectorAll('.mi').forEach(x=>data.ms[+x.dataset.i]=x.value);
+      box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{sync();data.ms.splice(+b.dataset.del,1);draw()});
+      const a=box.querySelector('#addS');if(a)a.onclick=()=>{sync();data.ms.push('');draw();box.querySelectorAll('.mi')[data.ms.length-1].focus()};
+      box.querySelector('#bk').onclick=()=>{sync();st=0;draw()};
+      box.querySelector('#go2').onclick=()=>{sync();const ms=data.ms.map(s=>s.trim()).filter(Boolean);
+        if(!ms.length){box.querySelector('#eS').textContent='Cần ít nhất 1 bước để hạt có thể nảy mầm.';return}
+        const id=plantIdea(data.title,data.why,data.cat,ms);st=2;
+        box.innerHTML=`${dots.replace(/<i class="">/g,'<i class="on">')}<div class="ui-cele">${mascot('sprout',140,'bounce')}<h2>Đã gieo hạt!</h2><p><b>"${esc(data.title)}"</b> đang nằm trong vườn. Xong bước đầu là hạt nảy mầm.</p>
+         ${ms.length<3?'<p style="font-size:13px;opacity:.8">Mẹo: thêm đủ 3 bước để hoàn thành nhiệm vụ Khu vườn (+15 🌰).</p>':''}
+         <div class="ui-row"><button class="ui-btn main" id="op">Xem cây của bạn</button></div></div>`;
+        box.querySelector('#op').onclick=()=>{d.close();tab='growing';render();setTimeout(()=>detail(id),150)}};
+    }
+  };
+  draw();
+}
+/* ---------- Chi tiết một cây ---------- */
+function detail(id){
+  const i=findIdea(id);if(!i)return;let editing=false,confirmDel=false;
+  history.replaceState(null,'','garden.html#'+id);
+  const d=modal(`<div id="dt"></div>`,{onClose:()=>{history.replaceState(null,'','garden.html');render()}});
+  const box=d.querySelector('#dt');
+  const draw=()=>{const st=ideaStage(i),dn=i.ms.filter(m=>m.done).length,pc=i.ms.length?Math.round(dn/i.ms.length*100):0;
+    box.innerHTML=`<div class="dt-head">${plantSVG(st,i.id.slice(-1))}<div><div class="dt-cat">${esc(i.cat)} · gieo ngày ${fmtDate(i.created)}</div>
+      ${editing?`<label class="fld">Tên ý tưởng<input id="eT" maxlength="90" value="${esc(i.title)}"></label>`:`<h2>${esc(i.title)}</h2>`}
+      <div>${STAGE[st][2]} <b>${STAGE[st][0]}</b> · ${dn}/${i.ms.length} bước${i.status==='archived'?' · 📦 đang lưu trữ':''}</div></div></div>
+     ${editing?`<label class="fld">Giải quyết chuyện gì, cho ai?<textarea id="eW" rows="2" maxlength="200">${esc(i.why)}</textarea></label>`:(i.why?`<p style="margin:8px 0 0">🎯 ${esc(i.why)}</p>`:'')}
+     <div class="bar" style="max-width:none"><i style="width:${pc}%"></i></div>
+     <ul class="ms">${i.ms.map((m,k)=>`<li class="${m.done?'done':''}">${editing?`<input class="mi" data-k="${k}" maxlength="120" value="${esc(m.t)}" aria-label="Bước ${k+1}"><button class="icon" data-del="${k}" aria-label="Xoá bước">✕</button>`
+       :`<input type="checkbox" ${m.done?'checked':''} data-m="${m.id}" id="c${m.id}" ${i.status==='archived'?'disabled':''}><label class="mt" for="c${m.id}">${esc(m.t)}</label>${m.done&&m.at?`<small style="opacity:.6">${fmtDate(m.at)}</small>`:''}`}</li>`).join('')}</ul>
+     ${editing?`${i.ms.length<8?'<button class="ui-btn" id="addM">+ Thêm bước</button>':''}<div class="err" id="eE"></div>
+       <div class="ui-row"><button class="ui-btn ghost" id="cancel">Huỷ</button><button class="ui-btn main" id="saveE">Lưu thay đổi</button></div>`
+     :`<div class="hint">${mascot(st===3?'proud':st===0?'encouraging':'happy',48)}<span>${st===3?'Cây đã nở hoa! Lưu trữ nó, hoặc gieo ý tưởng mới nhé.':i.ms.some(m=>!m.done)?`Bước tiếp: <b>${esc(i.ms.find(m=>!m.done).t)}</b>`:'Thêm ít nhất 2 bước để cây có thể nở hoa.'}</span></div>
+       <div class="ui-row"><button class="ui-btn" id="edit">✏️ Sửa</button>${i.status==='archived'?'<button class="ui-btn" id="unarc">↩️ Đưa lại vào vườn</button>':'<button class="ui-btn" id="arc">📦 Lưu trữ</button>'}
+       <button class="ui-btn ${confirmDel?'warn':'ghost'}" id="del">${confirmDel?'Bấm lần nữa để xoá hẳn':'🗑 Xoá'}</button></div>`}`;
+    box.querySelectorAll('[data-m]').forEach(c=>c.onchange=()=>{toggleMs(i.id,c.dataset.m);draw()});
+    const on=(s,f)=>{const b=box.querySelector(s);if(b)b.onclick=f};
+    const sync=()=>box.querySelectorAll('.mi').forEach(x=>i.ms[+x.dataset.k].t=x.value);
+    on('#edit',()=>{editing=true;draw()});on('#cancel',()=>{editing=false;Object.assign(i,JSON.parse(snap));draw()});
+    on('#addM',()=>{sync();i.ms.push({id:uid(),t:'',done:false});draw();const l=box.querySelectorAll('.mi');l[l.length-1].focus()});
+    box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{sync();i.ms.splice(+b.dataset.del,1);draw()});
+    on('#saveE',()=>{sync();const t=box.querySelector('#eT').value.trim();if(t.length<3){box.querySelector('#eE').textContent='Tên ý tưởng cần ít nhất vài chữ.';return}
+      i.title=t;i.why=box.querySelector('#eW').value.trim();i.ms=i.ms.map(m=>({...m,t:m.t.trim()})).filter(m=>m.t);i.updated=Date.now();
+      if(ideaStage(i)===3&&i.status==='growing')i.status='bloomed';if(ideaStage(i)<3&&i.status==='bloomed')i.status='growing';
+      save();afterChange();editing=false;snap=JSON.stringify(i);toast('Đã lưu thay đổi','ok');draw()});
+    on('#arc',()=>{i.status='archived';save();afterChange();toast('📦 Đã cất vào kho lưu trữ','ok');d.close()});
+    on('#unarc',()=>{i.status=ideaStage(i)===3?'bloomed':'growing';save();afterChange();draw()});
+    on('#del',()=>{if(!confirmDel){confirmDel=true;draw();return}G.ideas=G.ideas.filter(x=>x.id!==i.id);save();afterChange();toast('Đã xoá ý tưởng','ok');d.close()});
+  };
+  let snap=JSON.stringify(i);draw();
+}
+window.onProgress=()=>{if(!document.querySelector('dialog[open]'))render()};
+render();
+const h=location.hash.slice(1);if(h==='new')setTimeout(newIdea,150);else if(h&&findIdea(h))setTimeout(()=>detail(h),150);
+</script>
+</body></html>

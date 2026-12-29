@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trò chuyện với Hạt Dẻ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5C4333;--nut:#D08A52;--line:#F1E2CC;--soft:#FFF0DC;--ol:#6C3018;--leaf:#8CC79A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+main{max-width:860px;margin:0 auto;padding:16px 16px 30px}
+.demo-bar{display:flex;gap:10px;align-items:flex-start;background:#FDE7C6;border:2px solid #E8B04E;border-radius:16px;padding:8px 14px;font-size:13.5px}
+.demo-bar b{white-space:nowrap;flex:none}
+.gtoast{bottom:auto!important;top:70px!important}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 8px}
+.top h1{font-size:clamp(24px,3.6vw,32px);color:var(--nut);flex:1}
+.welcome{text-align:center;padding:10px 0 4px}
+.welcome .masc{margin:0 auto}
+.welcome h2{font-size:clamp(22px,3.4vw,30px);margin:6px 0 4px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.act{background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+.act:hover,.act[aria-pressed=true]{border-color:var(--ol);transform:translateY(-2px)}
+.act[aria-pressed=true]{background:var(--soft)}
+.act .ic{font-size:26px}.act b{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-size:18px}.act span{font-size:13px;opacity:.8;line-height:1.35;display:block}
+.ex{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.chipb{font:600 13.5px "Be Vietnam Pro",system-ui,sans-serif;background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;color:var(--ink);text-align:left}
+.chipb:hover{border-color:var(--ol)}
+#thread{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.u{align-self:flex-end;max-width:80%;background:var(--nut);color:#fff;border-radius:18px 18px 4px 18px;padding:8px 14px;white-space:pre-wrap}
+.h{display:flex;gap:8px;align-items:flex-start;max-width:96%}
+.h .masc{flex:none;width:52px;height:52px;background:#fff;border:2px solid var(--line);border-radius:50%;padding:2px}
+.bub{background:#fff;border:2px solid var(--line);border-radius:4px 18px 18px 18px;padding:10px 14px;flex:1}
+.bub.err{border-color:#F3B3A4;background:#FFF5F2}
+.loading{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.loading .s{opacity:.35}.loading .s.on{opacity:1;font-weight:600}.loading .s.done{opacity:.7}
+.sec{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.sec:first-of-type{border:0;margin:0;padding:0}
+.sh{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nut)}
+.sec ul{margin:4px 0 0;padding-left:20px}.sec li{margin:2px 0}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:0 8px;margin-right:4px;vertical-align:1px}
+.t-k{background:#E6F2EA;color:#2F6B43}.t-a{background:#FFF1D6;color:#8A5A1A}.t-u{background:#F1ECF7;color:#5D4A7A}
+.mode{display:inline-block;font-size:11px;font-weight:600;background:var(--soft);border-radius:99px;padding:1px 9px;margin-bottom:4px}
+.acts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.decide{font-size:13px;opacity:.75;margin-top:6px}
+.composer{position:sticky;bottom:0;background:linear-gradient(transparent,#FFF9EF 30%);padding:14px 0 6px;margin-top:10px}
+.cbox{display:flex;gap:8px;align-items:flex-end;background:#fff;border:2px solid var(--ol);border-radius:22px;padding:6px 6px 6px 14px}
+.cbox textarea{flex:1;border:0;resize:none;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:none;max-height:140px;padding:6px 0}
+.cbox textarea:focus{outline:none}
+.cnt{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+.cnt.over{color:#B4462E;opacity:1}
+@media(max-width:760px){.top h1{font-size:24px;flex:1 1 100%}.demo-bar{font-size:12.5px}.acts{grid-template-columns:repeat(2,1fr)}.composer{bottom:70px}.u{max-width:90%}}
+</style></head><body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="sitenav"><div class="sn-in">
+<a class="sn-brand" href="index.html" aria-label="Hạt Dẻ, về trang chủ"><img src="img/tuyet_voi.webp" alt="" width="36" height="36"><span>Hạt Dẻ</span></a>
+<nav class="sn-main" aria-label="Điều hướng chính">
+<a href="index.html" data-p="home"><i>🏠</i><span>Nhà Hạt Dẻ</span></a><a href="world.html" data-p="world"><i>🗺</i><span>Khám phá</span></a><a href="mission.html" data-p="talk" aria-current="page"><i>💬</i><span>Trò chuyện</span></a><a href="collection.html" data-p="collection"><i>🎒</i><span>Bộ sưu tập</span></a>
+</nav>
+<div class="sn-right">
+<a class="hd-chip" href="collection.html#wallet" title="Ví hạt dẻ"><span aria-hidden="true">🌰</span><b id="hdAc">0</b><span class="sr"> hạt dẻ</span></a>
+<a class="hd-chip lv" href="collection.html#missions" title="Cấp độ"><span aria-hidden="true">⭐</span><b id="hdLv">Cấp 1</b></a>
+<details class="sn-more"><summary aria-label="Về Hạt Dẻ">Về Hạt Dẻ</summary><div class="sn-menu"><a href="limits.html" data-p="limits">🤔 Hạt Dẻ chưa giỏi</a><a href="character.html" data-p="character">🎨 Hồ sơ nhân vật</a><a href="behind.html" data-p="behind">🌰 Behind the Acorn</a></div></details>
+<button class="hd-set" id="hdSet" aria-label="Cài đặt">⚙️</button>
+</div>
+</div></header>
+<div id="pbar" class="pbar" data-where="talk"></div>
+<style>
+/* ===== Hạt Dẻ design tokens (dùng chung mọi trang) ===== */
+:root{color-scheme:light;--hd-bg:#FFF9EF;--hd-paper:#FFFDF8;--hd-ink:#5C4333;--hd-nut:#D08A52;--hd-caramel:#CC8448;--hd-ol:#6C3018;--hd-line:#F1E2CC;--hd-soft:#FFF0DC;--hd-yellow:#FFF4D6;--hd-gold:#E8B04E;--hd-leaf:#8CC79A;--hd-leafd:#3E7D52;--hd-peach:#F7A38E;
+ --hd-r-s:12px;--hd-r-m:18px;--hd-r-l:26px;--hd-shadow:0 4px 0 rgba(108,48,24,.12);--hd-s1:6px;--hd-s2:12px;--hd-s3:18px;--hd-s4:28px}
+body{background-color:var(--hd-bg);background-image:radial-gradient(rgba(204,132,72,.07) 1px,transparent 1.2px);background-size:18px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:4px;background:#fff;padding:6px 12px;border-radius:99px;z-index:99}.skip:focus{left:8px}
+.sitenav{background:#fff;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;position:relative;z-index:20}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 14px}
+.sitenav .sn-brand{display:flex;align-items:center;gap:6px;font:800 22px "Baloo 2",system-ui;color:var(--hd-nut);text-decoration:none;flex:none}
+.sitenav .sn-brand img{object-fit:contain}
+.sitenav a{color:var(--hd-ink);text-decoration:none}
+.sn-main{display:flex;gap:4px;margin-left:18px}
+.sn-main a{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;padding:7px 13px;border-radius:99px;border:2px solid transparent;white-space:nowrap}
+.sn-main a i{font-style:normal}
+.sn-main a:hover{background:var(--hd-soft)}
+.sitenav a[aria-current]{border-color:var(--hd-ol)!important;background:var(--hd-soft)}
+.sn-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hd-chip{display:inline-flex;align-items:center;gap:5px;background:var(--hd-yellow);border:2px solid var(--hd-line);border-radius:99px;padding:3px 11px;font:800 16px "Baloo 2",system-ui}
+.hd-chip:hover{border-color:var(--hd-ol)}
+.hd-chip.lv{background:#EAF5EC}
+.hd-set{font-size:18px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:38px;height:38px;cursor:pointer;line-height:1}
+.hd-set:hover{border-color:var(--hd-ol)}
+.sn-more{position:relative}
+.sn-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:13.5px;padding:7px 10px;border-radius:99px;opacity:.8;white-space:nowrap}
+.sn-more summary::-webkit-details-marker{display:none}
+.sn-more summary::after{content:" ▾"}
+.sn-more summary:hover{background:var(--hd-soft)}
+.sn-menu{position:absolute;right:0;top:110%;background:#fff;border:2px solid var(--hd-ol);border-radius:16px;padding:6px;display:grid;min-width:210px;box-shadow:var(--hd-shadow);z-index:30}
+.sn-menu a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;border:2px solid transparent}
+.sn-menu a:hover{background:var(--hd-soft)}
+.pbar{position:sticky;top:0;z-index:15;background:#FFF4E2;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;color:var(--hd-ink)}
+.pbar .pb-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 14px}
+.pb-where{font-weight:600}
+.pb-next{margin-left:auto;color:#fff!important;background:var(--hd-nut);border:2px solid var(--hd-ol);border-radius:99px;padding:3px 14px;text-decoration:none;font-weight:600}
+.pb-next b{font-weight:800}
+.pb-next:hover{filter:brightness(1.05)}
+input,textarea,select{background-color:#fff;color:var(--hd-ink);color-scheme:light}
+input::placeholder,textarea::placeholder{color:#A8907C;opacity:1}
+/* ===== Toast phần thưởng ===== */
+.gtoast{position:fixed;inset:auto auto 22px 50%;margin:0;border:0;overflow:visible;transform:translateX(-50%) translateY(10px);background:var(--hd-ol);color:#fff;font:600 14px "Be Vietnam Pro",system-ui;border-radius:99px;padding:5px 16px 5px 6px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;pointer-events:none;max-width:92vw;display:flex;align-items:center;gap:8px}
+.gtoast img{background:#fff;border-radius:50%;object-fit:contain}
+.gtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== Nút, thẻ, modal dùng chung ===== */
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14.5px "Be Vietnam Pro",system-ui;background:#fff;color:var(--hd-ink);border:2px solid var(--hd-ol);border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.ui-btn:hover{transform:translateY(-1px);background:var(--hd-soft)}
+.ui-btn.main{background:var(--hd-nut);color:#fff}.ui-btn.main:hover{background:var(--hd-caramel)}
+.ui-btn.leaf{background:var(--hd-leaf);color:#fff}
+.ui-btn.ghost{border-color:transparent;background:none;text-decoration:underline;opacity:.8}
+.ui-btn.warn{background:#F7A38E;color:#fff}
+.ui-btn:disabled{opacity:.5;cursor:default;transform:none}
+.ui-btn:focus-visible,.sn-main a:focus-visible,.hd-chip:focus-visible,.hd-set:focus-visible{outline:3px solid var(--hd-gold);outline-offset:2px}
+.ui-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ui-card{background:#fff;border:2px solid var(--hd-line);border-radius:var(--hd-r-l);padding:var(--hd-s3)}
+.ui-modal{margin:auto;inset:0;border:2px solid var(--hd-ol);border-radius:26px;padding:22px 22px 20px;max-width:620px;width:calc(100% - 28px);color:var(--hd-ink);background:var(--hd-paper);font-family:"Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 0 rgba(108,48,24,.15);max-height:88vh;overflow:auto}
+.ui-modal.ui-sm{max-width:440px}
+.ui-modal::backdrop{background:rgba(92,67,51,.4)}
+.ui-modal h2{font:800 26px/1.15 "Baloo 2",system-ui;margin:0 0 6px}
+.ui-x{position:absolute;right:12px;top:10px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;color:var(--hd-ink)}
+.ui-cele,.ob{text-align:center}
+.ui-cele p,.ob p{margin:4px 0 0}
+.ob-art{height:190px;display:grid;place-items:center}
+.ob-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.ob-dots i{width:28px;height:6px;border-radius:9px;background:var(--hd-line)}.ob-dots i.on{background:var(--hd-nut)}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--hd-line)}
+.set-row small{opacity:.75}.set-row a{color:var(--hd-nut)}
+.set-note{font-size:13px;background:var(--hd-yellow);border-radius:12px;padding:8px 12px;margin:12px 0 0}
+.ui-switch{position:relative;width:48px;height:28px;flex:none}.ui-switch input{opacity:0;width:0;height:0}
+.ui-switch span{position:absolute;inset:0;border-radius:99px;background:var(--hd-line);border:2px solid var(--hd-ol);cursor:pointer}
+.ui-switch span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--hd-ol);transition:left .2s}
+.ui-switch input:checked+span{background:var(--hd-leaf)}.ui-switch input:checked+span::after{left:21px}
+.ui-switch input:focus-visible+span{outline:3px solid var(--hd-gold)}
+/* ===== Mascot component ===== */
+.masc{object-fit:contain;display:block;transition:opacity .16s,transform .16s}
+.masc.swap{opacity:0;transform:scale(.94)}
+.masc.float{animation:hdFloat 4s ease-in-out infinite}
+.masc.bounce{animation:hdBounce .9s ease-in-out 2}
+@keyframes hdFloat{50%{transform:translateY(-8px)}}
+@keyframes hdBounce{30%{transform:translateY(-14px) scale(1.03)}60%{transform:translateY(0)}}
+/* ===== Điều hướng đáy trên điện thoại ===== */
+@media(max-width:760px){
+ body{padding-bottom:74px}
+ .sn-main{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#fff;border-top:2px solid var(--hd-line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(108,48,24,.05)}
+ .sn-main a{flex-direction:column;gap:0;font-size:11.5px;padding:4px 2px;border-radius:14px;justify-content:center}
+ .sn-main a i{font-size:21px;line-height:1.2}
+ .sitenav .sn-brand span,.sn-more{display:none}
+ .pb-where{display:none}.pb-next{margin-left:0;flex:1 1 100%;text-align:center;font-size:12.5px;padding:3px 10px}
+ .gtoast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+</style>
+
+<main id="main">
+<div class="demo-bar" role="note"><b>🧪 Chế độ demo</b><span>Chưa nối AI thật. Câu trả lời dựng từ mẫu có sẵn theo chủ đề, nên sẽ chung chung hơn.</span></div>
+<div class="top"><h1>💬 Trò chuyện với Hạt Dẻ</h1><button class="ui-btn" id="newC">✨ Cuộc trò chuyện mới</button></div>
+<div id="welcome"></div>
+<div id="thread" aria-live="polite"></div>
+<div class="composer"><form class="cbox" id="form"><textarea id="inp" rows="1" maxlength="600" placeholder="Kể Hạt Dẻ nghe chuyện bạn đang nghĩ…" aria-label="Tin nhắn cho Hạt Dẻ"></textarea><button class="ui-btn main" id="send" aria-label="Gửi">Gửi ➤</button></form><div class="cnt" id="cnt"></div></div>
+</main>
+<script src="progress.js"></script>
+<script src="ai.js"></script>
+<script>
+/* Hạt Dẻ: các pose (ảnh) – chip(o) giữ API cũ, trả về <svg> chứa ảnh pose phù hợp */
+function poseOf(o){
+  if(o.pose)return o.pose;
+  const e=o.extra;
+  if(e==='question')return 'hum';
+  if(e==='sweat'&&o.eyes==='closed')return 'xin_loi';
+  if(e==='sweat')return 'a';
+  if(o.stuffed)return 'ngon_qua';
+  if(o.arms==='chin')return 'nghi';
+  if(e==='connect')return 'o';
+  if(e==='sprout')return 'gieo_mam';
+  if(e==='glass')return 'kham_pha';
+  if(e==='waves')return 'hmm';
+  if(e==='confetti')return 'yeah';
+  if(e==='heart')return 'yeu_ban';
+  if(o.eyes==='wink')return 'peek';
+  if(o.arms==='fists')return 'co_len';
+  if(o.arms==='wave')return 'hi';
+  if(o.arms==='acorn')return 'cam_on';
+  if(e==='sparkle')return 'tuyet_voi';
+  if(o.eyes==='happy')return 'tu_hao';
+  return 'cam_on';
+}
+const POSE_ALT={tuyet_voi:'Hạt Dẻ reo “Tuyệt vời!”',cam_on:'Hạt Dẻ ôm hạt dẻ cảm ơn',hum:'Hạt Dẻ ngó lên tò mò',di_thoi:'Hạt Dẻ chạy đi',co_nhe:'Hạt Dẻ cầm cờ',ok:'Hạt Dẻ ra dấu OK',xin_loi:'Hạt Dẻ cúi đầu xin lỗi',de_thuong:'Hạt Dẻ thích thú',o:'Hạt Dẻ ngạc nhiên “Ô!”',a:'Hạt Dẻ bối rối, không chắc',co_len:'Hạt Dẻ cổ vũ',ngu:'Hạt Dẻ ngủ',hmph:'Hạt Dẻ dỗi',huhu:'Hạt Dẻ khóc',thich_qua:'Hạt Dẻ thích quá',nghi:'Hạt Dẻ suy nghĩ bên laptop',kham_pha:'Hạt Dẻ đội mũ cầm bản đồ',peek:'Hạt Dẻ nấp sau cột',yeah:'Hạt Dẻ ăn mừng',yeu_ban:'Hạt Dẻ ôm trái tim',gieo_mam:'Hạt Dẻ trồng mầm cây',ngon_qua:'Hạt Dẻ ăn hạt',hmm:'Hạt Dẻ đang ngẫm',tu_hao:'Hạt Dẻ tự hào',hi:'Hạt Dẻ chào từ bụi cây'};
+function chip(o={}){
+  const p=poseOf(o);
+  return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.label||POSE_ALT[p]||'Hạt Dẻ'}"><image href="img/${p}.webp" x="0" y="0" width="240" height="240" preserveAspectRatio="xMidYMid meet"/></svg>`;
+}
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const ACTS=[['brainstorm','💡','Brainstorm','Nghĩ ra ý tưởng mới',['Ý tưởng nội dung cho kênh TikTok về học tiếng Trung','Ý tưởng giúp quán cà phê nhỏ có thêm khách']],
+ ['discover','🔎','Discover','Tìm hiểu một chủ đề',['Vì sao học xong lại hay quên?','Tìm hiểu cách người ta giữ khách quay lại quán']],
+ ['organize','🗂','Organize','Sắp xếp thông tin, kế hoạch',['Sắp xếp lịch học ở trường, tiếng Trung, DataCamp và Coursera','Lên kế hoạch ôn thi trong 2 tuần']],
+ ['create','🛠','Create','Biến ý tưởng thành dự án',['Mình muốn làm podcast về du học','Kênh TikTok của mình mãi không lên view']]];
+if(!G.chat)G.chat={mode:null,msgs:[]};
+let busy=false;
+function welcome(){
+  const w=$('#welcome');if(G.chat.msgs.length){w.innerHTML='';return}
+  const a=ACTS.find(x=>x[0]===G.chat.mode)||null;
+  w.innerHTML=`<div class="welcome">${mascot('greeting',130,'float')}<h2>Bạn muốn chúng mình cùng khám phá điều gì hôm nay?</h2><p style="margin:0;opacity:.8">Chọn một kiểu, hoặc gõ thẳng bên dưới.</p></div>
+  <div class="acts">${ACTS.map(x=>`<button class="act" data-mode="${x[0]}" aria-pressed="${G.chat.mode===x[0]}"><div class="ic">${x[1]}</div><b>${x[2]}</b><span>${x[3]}</span></button>`).join('')}</div>
+  <div class="ex">${(a?a[4]:ACTS.map(x=>x[4][0])).map(e=>`<button class="chipb" data-ex="${esc(e)}">“${esc(e)}”</button>`).join('')}</div>`;
+  w.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{G.chat.mode=G.chat.mode===b.dataset.mode?null:b.dataset.mode;save();welcome();$('#inp').focus()});
+  w.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('#inp').value=b.dataset.ex;upd();$('#inp').focus()});
+}
+const lastAnswer=()=>{for(let i=G.chat.msgs.length-1;i>=0;i--){const m=G.chat.msgs[i];if(m.role==='h'&&m.data&&(m.data.kind==='answer'))return m.data}return null};
+function hMsg(pose,inner,cls=''){const d=document.createElement('div');d.className='h';d.innerHTML=mascot(pose,52)+`<div class="bub ${cls}">${inner}</div>`;$('#thread').appendChild(d);return d}
+function list(a){return '<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'}
+function renderAnswer(r,idx){
+  if(r.kind==='clarify')return {pose:'confused',html:`<p style="margin:0">${esc(r.msg)}</p><div class="ex" style="justify-content:flex-start">${r.examples.map(e=>`<button class="chipb" data-ex="${esc(e)}">“${esc(e)}”</button>`).join('')}</div>`};
+  if(r.kind==='error')return {pose:'apologizing',cls:'err',html:`<p style="margin:0"><b>Ối, có chút trục trặc.</b> ${esc(r.msg)}</p><div class="acts2"><button class="ui-btn" data-retry="${idx}">↻ Thử lại</button></div>`};
+  const saved=G.journal.some(j=>j.ref==='c'+idx+G.chat.id);
+  const tools=`<div class="acts2"><button class="ui-btn" data-save="${idx}" ${saved?'disabled':''}>${saved?'✓ Đã lưu vào Sổ':'💾 Lưu vào Sổ'}</button><button class="ui-btn" data-plant="${idx}">🌱 Gieo thành ý tưởng</button></div>`;
+  if(r.kind==='follow')return {pose:'happy',html:`<p style="margin:0">${r.text}</p>${list(r.items)}<p class="decide">${esc(r.note)}</p>${tools}`};
+  return {pose:'happy',html:`<span class="mode">${HatDeAI.MODES[r.mode]}</span>
+   <div class="sec"><div class="sh">1 · Collect: mình hiểu thế này</div><p style="margin:2px 0">“${esc(r.collect.said)}”</p>
+     ${r.collect.known.map(k=>`<div><span class="tag t-k">Bạn đã nói</span>${esc(k)}</div>`).join('')}${r.collect.assume.map(k=>`<div><span class="tag t-a">Mình đoán</span>${esc(k)}</div>`).join('')}</div>
+   <div class="sec"><div class="sh">2 · Connect: những điều liên quan</div>${list(r.connect)}</div>
+   <div class="sec"><div class="sh">3 · Think: có thể là vì</div>${list(r.think)}</div>
+   <div class="sec"><div class="sh">4 · Create: ${esc(r.create.h)}</div>${list(r.create.items)}</div>
+   <div class="sec"><div class="sh">Mình chưa biết</div>${r.unknown.map(u=>`<div><span class="tag t-u">Chưa biết</span>${esc(u)}</div>`).join('')}</div>
+   <div class="sec"><div class="sh">5 · Ask: bạn quyết nhé</div><p style="margin:2px 0">${esc(r.ask.q)}</p><div class="ex" style="justify-content:flex-start">${r.ask.opts.map(o=>`<button class="chipb" data-reply="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+   <p class="decide">Chỉ là gợi ý thôi, bạn quyết nhé.</p></div>${tools}`};
+}
+function drawThread(){
+  $('#thread').innerHTML='';
+  G.chat.msgs.forEach((m,i)=>{if(m.role==='u'){const d=document.createElement('div');d.className='u';d.textContent=m.text;$('#thread').appendChild(d)}
+    else{const r=renderAnswer(m.data,i);hMsg(r.pose,r.html,r.cls)}});
+  welcome();
+}
+async function ask(text,retryIdx){
+  if(busy)return;text=text.trim();
+  if(!text){$('#inp').focus();return}
+  busy=true;$('#send').disabled=true;
+  if(retryIdx===undefined){G.chat.id=G.chat.id||uid();G.chat.msgs.push({role:'u',text});save();drawThread()}
+  else{G.chat.msgs.splice(retryIdx,1);drawThread()}
+  const prev=lastAnswer();
+  const steps=prev?['Đọc điều bạn vừa kể thêm','Xem lại gợi ý lúc nãy','Điều chỉnh bước tiếp theo']:['Gom: hiểu bối cảnh của bạn','Nối: tìm điều liên quan','Nghĩ: các khả năng có thể xảy ra','Gieo: gợi ý bước đầu tiên'];
+  const box=hMsg('thinking',`<div class="loading">${steps.map((s,i)=>`<span class="s" data-s="${i}">${s}</span>`).join('')}</div>`);
+  const img=box.querySelector('.masc');let k=0;
+  const iv=setInterval(()=>{box.querySelectorAll('.s').forEach((e,i)=>{e.classList.toggle('on',i===k);e.classList.toggle('done',i<k)});if(k===1)setMascot(img,'working');k=Math.min(k+1,steps.length-1)},380);
+  box.querySelector('.s').classList.add('on');
+  $('#thread').lastElementChild.scrollIntoView({behavior:G.calm?'auto':'smooth',block:'end'});
+  let r;try{r=await HatDeAI.respond({text,mode:G.chat.mode,prev});await new Promise(x=>setTimeout(x,steps.length*380))}
+  catch(e){r={kind:'error',msg:'Mình bị rối một chút. Bạn thử gửi lại nhé.'}}
+  clearInterval(iv);box.remove();
+  G.chat.msgs.push({role:'h',data:r});
+  if(r.kind==='answer'){G.talk.unshift({t:Date.now(),q:text});G.talk=G.talk.slice(0,30);tick('talk1')}
+  save();busy=false;$('#send').disabled=false;drawThread();afterChange();
+  const last=$('#thread').lastElementChild;last.scrollIntoView({behavior:G.calm?'auto':'smooth',block:'start'});
+  if(r.kind==='answer'&&G.talk.length===1)toast('💬 Lần đầu trò chuyện! Lưu gợi ý hay vào Sổ để nhận 🌰','cute');
+}
+function upd(){const t=$('#inp');t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px';const n=t.value.length;$('#cnt').textContent=n>400?`${n}/500`:'';$('#cnt').classList.toggle('over',n>500)}
+$('#inp').addEventListener('input',upd);
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#form').requestSubmit()}});
+$('#form').onsubmit=e=>{e.preventDefault();const t=$('#inp').value;if(!t.trim()){toast('Bạn gõ gì đó cho Hạt Dẻ nhé','curious');return}$('#inp').value='';upd();ask(t)};
+$('#newC').onclick=()=>{G.chat={mode:null,msgs:[],id:uid()};save();drawThread();window.scrollTo({top:0});$('#inp').focus()};
+document.addEventListener('click',e=>{
+  const ex=e.target.closest('[data-ex]');if(ex){$('#inp').value=ex.dataset.ex;upd();$('#inp').focus();return}
+  const rp=e.target.closest('[data-reply]');if(rp){ask(rp.dataset.reply);return}
+  const rt=e.target.closest('[data-retry]');if(rt){const i=+rt.dataset.retry;const u=G.chat.msgs[i-1];if(u)ask(u.text,i);return}
+  const sv=e.target.closest('[data-save]');if(sv){const i=+sv.dataset.save,r=G.chat.msgs[i].data,q=(G.chat.msgs[i-1]||{}).text||'';
+    const body=r.kind==='answer'?`${r.create.h}: ${r.create.items.join(' · ')}`:r.items.join(' · ');
+    const full=r.kind==='answer'?`Bạn hỏi: ${q}\nCó thể là vì: ${r.think.join('; ')}\nCâu hỏi để bạn quyết: ${r.ask.q}`:`Bạn nói: ${q}`;
+    const it=addJournal('ai','Gợi ý từ Hạt Dẻ',r.title||q.slice(0,60),body,full);it.ref='c'+i+G.chat.id;save();
+    if(!earn(5,'Lưu gợi ý của Hạt Dẻ','s-'+it.ref,'save',10))afterChange();
+    sv.disabled=true;sv.textContent='✓ Đã lưu vào Sổ';return}
+  const pl=e.target.closest('[data-plant]');if(pl){const i=+pl.dataset.plant,r=G.chat.msgs[i].data;
+    if(!isOpen(P[1])){toast('Khu vườn chưa mở. Gom đủ 10 🌰 trước nhé','apologizing');return}
+    const id=plantIdea(r.title||'Ý tưởng từ cuộc trò chuyện','Từ cuộc trò chuyện với Hạt Dẻ','Dự án',r.steps);location.href='garden.html#'+id}
+});
+drawThread();upd();
+</script>
+</body></html>

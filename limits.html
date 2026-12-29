@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hạt Dẻ chưa giỏi – AI limitations & Responsible AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9EF;--ink:#5C4333;--nut:#D08A52;--line:#F1E2CC;--soft:#FFF0DC;--ol:#5C4333;--leaf:#8CC79A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0}
+main{max-width:960px;margin:0 auto;padding:30px 18px 60px}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.hero svg{width:150px}
+.hero h1{font-size:clamp(34px,5.5vw,52px);color:var(--nut)}
+.hero p{margin:6px 0 0;max-width:38em}
+.quote{border-left:5px solid #FFE49A;padding:6px 16px;margin:16px 0 0;font-size:17px;font-style:italic}
+section{padding:32px 0 4px}
+h2{font-size:30px;margin-bottom:6px}
+.sub{opacity:.75;margin:0 0 14px}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.lim{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.lim svg{width:96px}
+.lim h3{font-size:21px}
+.lim .n{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--nut)}
+.ex{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:14px;margin:8px 0}
+.fix{font-size:14px}
+.fix b{color:#3E7D52}
+.game{background:#fff;border:2px solid var(--ol);border-radius:24px;padding:18px 20px}
+.chat{display:grid;gap:10px;margin:10px 0}
+.u{justify-self:end;background:var(--nut);color:#fff;border-radius:18px 6px 18px 18px;padding:8px 14px;max-width:85%}
+.h{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:start}
+.h svg{width:48px}
+.h div{background:#fff;border:2px solid var(--line);border-radius:6px 18px 18px 18px;padding:8px 12px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{font:inherit;color:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 12px;cursor:pointer}
+.opt:hover{border-color:var(--ol)}
+.opt.ok{border-color:#3E7D52;background:#F1F8F2}
+.opt.no{border-color:#D9706C;background:#FDF0EE}
+.opt:disabled{cursor:default}
+.res{border-radius:14px;padding:10px 14px;margin-top:8px;font-size:14px}
+.res.ok{background:#F1F8F2;border:2px solid #BFE0C8}
+.res.no{background:#FDF0EE;border:2px solid #F3C4BB}
+.btn{font:600 14px "Be Vietnam Pro",system-ui;background:#fff;color:var(--ink);border:2px solid var(--ol);border-radius:99px;padding:7px 16px;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.prog{display:flex;gap:6px;margin-bottom:6px}
+.prog i{width:28px;height:8px;border-radius:99px;background:var(--line)}
+.prog i.on{background:var(--nut)}.prog i.done{background:var(--leaf)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--nut)}
+.lv{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.lo{background:#E6F2EA}.md{background:#FFEFC2}.hi{background:#FCD9CF}
+.pr{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.pr .ic{font-size:26px;line-height:44px;text-align:center;background:var(--soft);border-radius:14px}
+.pr h3{font-size:18px}
+.pr p{margin:2px 0 0;font-size:14px}
+.pr .where{font-size:12px;opacity:.7;margin-top:3px}
+.foot{text-align:center;font-size:13px;opacity:.7;margin-top:24px}
+@media(max-width:600px){.hero{grid-template-columns:1fr;text-align:center}.hero svg{margin:0 auto}.g2{grid-template-columns:1fr}.lim{grid-template-columns:64px 1fr}.lim svg{width:64px}}
+</style></head><body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="sitenav"><div class="sn-in">
+<a class="sn-brand" href="index.html" aria-label="Hạt Dẻ, về trang chủ"><img src="img/tuyet_voi.webp" alt="" width="36" height="36"><span>Hạt Dẻ</span></a>
+<nav class="sn-main" aria-label="Điều hướng chính">
+<a href="index.html" data-p="home"><i>🏠</i><span>Nhà Hạt Dẻ</span></a><a href="world.html" data-p="world"><i>🗺</i><span>Khám phá</span></a><a href="mission.html" data-p="talk"><i>💬</i><span>Trò chuyện</span></a><a href="collection.html" data-p="collection"><i>🎒</i><span>Bộ sưu tập</span></a>
+</nav>
+<div class="sn-right">
+<a class="hd-chip" href="collection.html#wallet" title="Ví hạt dẻ"><span aria-hidden="true">🌰</span><b id="hdAc">0</b><span class="sr"> hạt dẻ</span></a>
+<a class="hd-chip lv" href="collection.html#missions" title="Cấp độ"><span aria-hidden="true">⭐</span><b id="hdLv">Cấp 1</b></a>
+<details class="sn-more"><summary aria-label="Về Hạt Dẻ">Về Hạt Dẻ</summary><div class="sn-menu"><a href="limits.html" data-p="limits" aria-current="page">🤔 Hạt Dẻ chưa giỏi</a><a href="character.html" data-p="character">🎨 Hồ sơ nhân vật</a><a href="behind.html" data-p="behind">🌰 Behind the Acorn</a></div></details>
+<button class="hd-set" id="hdSet" aria-label="Cài đặt">⚙️</button>
+</div>
+</div></header>
+<div id="pbar" class="pbar" data-where="limits"></div>
+<style>
+/* ===== Hạt Dẻ design tokens (dùng chung mọi trang) ===== */
+:root{color-scheme:light;--hd-bg:#FFF9EF;--hd-paper:#FFFDF8;--hd-ink:#5C4333;--hd-nut:#D08A52;--hd-caramel:#CC8448;--hd-ol:#6C3018;--hd-line:#F1E2CC;--hd-soft:#FFF0DC;--hd-yellow:#FFF4D6;--hd-gold:#E8B04E;--hd-leaf:#8CC79A;--hd-leafd:#3E7D52;--hd-peach:#F7A38E;
+ --hd-r-s:12px;--hd-r-m:18px;--hd-r-l:26px;--hd-shadow:0 4px 0 rgba(108,48,24,.12);--hd-s1:6px;--hd-s2:12px;--hd-s3:18px;--hd-s4:28px}
+body{background-color:var(--hd-bg);background-image:radial-gradient(rgba(204,132,72,.07) 1px,transparent 1.2px);background-size:18px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:4px;background:#fff;padding:6px 12px;border-radius:99px;z-index:99}.skip:focus{left:8px}
+.sitenav{background:#fff;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;position:relative;z-index:20}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 14px}
+.sitenav .sn-brand{display:flex;align-items:center;gap:6px;font:800 22px "Baloo 2",system-ui;color:var(--hd-nut);text-decoration:none;flex:none}
+.sitenav .sn-brand img{object-fit:contain}
+.sitenav a{color:var(--hd-ink);text-decoration:none}
+.sn-main{display:flex;gap:4px;margin-left:18px}
+.sn-main a{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;padding:7px 13px;border-radius:99px;border:2px solid transparent;white-space:nowrap}
+.sn-main a i{font-style:normal}
+.sn-main a:hover{background:var(--hd-soft)}
+.sitenav a[aria-current]{border-color:var(--hd-ol)!important;background:var(--hd-soft)}
+.sn-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hd-chip{display:inline-flex;align-items:center;gap:5px;background:var(--hd-yellow);border:2px solid var(--hd-line);border-radius:99px;padding:3px 11px;font:800 16px "Baloo 2",system-ui}
+.hd-chip:hover{border-color:var(--hd-ol)}
+.hd-chip.lv{background:#EAF5EC}
+.hd-set{font-size:18px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:38px;height:38px;cursor:pointer;line-height:1}
+.hd-set:hover{border-color:var(--hd-ol)}
+.sn-more{position:relative}
+.sn-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:13.5px;padding:7px 10px;border-radius:99px;opacity:.8;white-space:nowrap}
+.sn-more summary::-webkit-details-marker{display:none}
+.sn-more summary::after{content:" ▾"}
+.sn-more summary:hover{background:var(--hd-soft)}
+.sn-menu{position:absolute;right:0;top:110%;background:#fff;border:2px solid var(--hd-ol);border-radius:16px;padding:6px;display:grid;min-width:210px;box-shadow:var(--hd-shadow);z-index:30}
+.sn-menu a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;border:2px solid transparent}
+.sn-menu a:hover{background:var(--hd-soft)}
+.pbar{position:sticky;top:0;z-index:15;background:#FFF4E2;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;color:var(--hd-ink)}
+.pbar .pb-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 14px}
+.pb-where{font-weight:600}
+.pb-next{margin-left:auto;color:#fff!important;background:var(--hd-nut);border:2px solid var(--hd-ol);border-radius:99px;padding:3px 14px;text-decoration:none;font-weight:600}
+.pb-next b{font-weight:800}
+.pb-next:hover{filter:brightness(1.05)}
+input,textarea,select{background-color:#fff;color:var(--hd-ink);color-scheme:light}
+input::placeholder,textarea::placeholder{color:#A8907C;opacity:1}
+/* ===== Toast phần thưởng ===== */
+.gtoast{position:fixed;inset:auto auto 22px 50%;margin:0;border:0;overflow:visible;transform:translateX(-50%) translateY(10px);background:var(--hd-ol);color:#fff;font:600 14px "Be Vietnam Pro",system-ui;border-radius:99px;padding:5px 16px 5px 6px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;pointer-events:none;max-width:92vw;display:flex;align-items:center;gap:8px}
+.gtoast img{background:#fff;border-radius:50%;object-fit:contain}
+.gtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== Nút, thẻ, modal dùng chung ===== */
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14.5px "Be Vietnam Pro",system-ui;background:#fff;color:var(--hd-ink);border:2px solid var(--hd-ol);border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.ui-btn:hover{transform:translateY(-1px);background:var(--hd-soft)}
+.ui-btn.main{background:var(--hd-nut);color:#fff}.ui-btn.main:hover{background:var(--hd-caramel)}
+.ui-btn.leaf{background:var(--hd-leaf);color:#fff}
+.ui-btn.ghost{border-color:transparent;background:none;text-decoration:underline;opacity:.8}
+.ui-btn.warn{background:#F7A38E;color:#fff}
+.ui-btn:disabled{opacity:.5;cursor:default;transform:none}
+.ui-btn:focus-visible,.sn-main a:focus-visible,.hd-chip:focus-visible,.hd-set:focus-visible{outline:3px solid var(--hd-gold);outline-offset:2px}
+.ui-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ui-card{background:#fff;border:2px solid var(--hd-line);border-radius:var(--hd-r-l);padding:var(--hd-s3)}
+.ui-modal{margin:auto;inset:0;border:2px solid var(--hd-ol);border-radius:26px;padding:22px 22px 20px;max-width:620px;width:calc(100% - 28px);color:var(--hd-ink);background:var(--hd-paper);font-family:"Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 0 rgba(108,48,24,.15);max-height:88vh;overflow:auto}
+.ui-modal.ui-sm{max-width:440px}
+.ui-modal::backdrop{background:rgba(92,67,51,.4)}
+.ui-modal h2{font:800 26px/1.15 "Baloo 2",system-ui;margin:0 0 6px}
+.ui-x{position:absolute;right:12px;top:10px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;color:var(--hd-ink)}
+.ui-cele,.ob{text-align:center}
+.ui-cele p,.ob p{margin:4px 0 0}
+.ob-art{height:190px;display:grid;place-items:center}
+.ob-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.ob-dots i{width:28px;height:6px;border-radius:9px;background:var(--hd-line)}.ob-dots i.on{background:var(--hd-nut)}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--hd-line)}
+.set-row small{opacity:.75}.set-row a{color:var(--hd-nut)}
+.set-note{font-size:13px;background:var(--hd-yellow);border-radius:12px;padding:8px 12px;margin:12px 0 0}
+.ui-switch{position:relative;width:48px;height:28px;flex:none}.ui-switch input{opacity:0;width:0;height:0}
+.ui-switch span{position:absolute;inset:0;border-radius:99px;background:var(--hd-line);border:2px solid var(--hd-ol);cursor:pointer}
+.ui-switch span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--hd-ol);transition:left .2s}
+.ui-switch input:checked+span{background:var(--hd-leaf)}.ui-switch input:checked+span::after{left:21px}
+.ui-switch input:focus-visible+span{outline:3px solid var(--hd-gold)}
+/* ===== Mascot component ===== */
+.masc{object-fit:contain;display:block;transition:opacity .16s,transform .16s}
+.masc.swap{opacity:0;transform:scale(.94)}
+.masc.float{animation:hdFloat 4s ease-in-out infinite}
+.masc.bounce{animation:hdBounce .9s ease-in-out 2}
+@keyframes hdFloat{50%{transform:translateY(-8px)}}
+@keyframes hdBounce{30%{transform:translateY(-14px) scale(1.03)}60%{transform:translateY(0)}}
+/* ===== Điều hướng đáy trên điện thoại ===== */
+@media(max-width:760px){
+ body{padding-bottom:74px}
+ .sn-main{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#fff;border-top:2px solid var(--hd-line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(108,48,24,.05)}
+ .sn-main a{flex-direction:column;gap:0;font-size:11.5px;padding:4px 2px;border-radius:14px;justify-content:center}
+ .sn-main a i{font-size:21px;line-height:1.2}
+ .sitenav .sn-brand span,.sn-more{display:none}
+ .pb-where{display:none}.pb-next{margin-left:0;flex:1 1 100%;text-align:center;font-size:12.5px;padding:3px 10px}
+ .gtoast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+</style>
+<main id="main">
+
+<div class="hero"><div id="heroChip"></div><div>
+  <h1>Hạt Dẻ chưa giỏi</h1>
+  <p>Hạt Dẻ không phải AI biết tuốt. Nó là một chú sóc nhỏ gom hạt rất giỏi, nhưng cũng có lúc nhặt nhầm hạt. Trang này kể thật về những gì Hạt Dẻ <b>chưa làm được</b>, và cách nó được thiết kế để không làm bạn hiểu sai.</p>
+  <p class="quote">“Mình nhận ra pattern rất nhanh, nhưng mình chưa từng sống cuộc đời của bạn.”</p>
+</div></div>
+
+<section>
+  <h2>4 điều Hạt Dẻ muốn bạn biết</h2>
+  <p class="sub">Mỗi giới hạn đi kèm một tình huống thật và cách sản phẩm xử lý.</p>
+  <div class="grid g2" id="lims"></div>
+</section>
+
+<section>
+  <h2>🔍 Bắt lỗi Hạt Dẻ</h2>
+  <p class="sub">3 lần Hạt Dẻ trả lời chưa ổn. Bạn thấy nó sai ở đâu?</p>
+  <div class="game" id="game" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>Khi nào con người phải quyết</h2>
+  <p class="sub">Việc càng quan trọng, Hạt Dẻ càng lùi lại.</p>
+  <div class="card"><table>
+    <tr><th>Mức độ</th><th>Ví dụ</th><th>Hạt Dẻ làm</th><th>Con người làm</th></tr>
+    <tr><td><span class="lv lo">Thấp</span></td><td>Gắn nhãn ghi chú, gợi ý giờ ôn bài, nối hai ý tưởng</td><td>Tự làm, hiện rõ để bạn sửa</td><td>Liếc qua, sửa nếu sai</td></tr>
+    <tr><td><span class="lv md">Vừa</span></td><td>Chọn hướng cho một dự án, lên kế hoạch tuần, gửi tin nhắn cho người khác</td><td>Đưa 2–3 lựa chọn kèm lý do, <b>không tự làm</b></td><td>Chọn và bấm xác nhận</td></tr>
+    <tr><td><span class="lv hi">Cao</span></td><td>Sức khoẻ, tiền bạc, pháp lý, học hành quan trọng (bỏ học, chọn ngành), chuyện cảm xúc</td><td>Chỉ gom thông tin, nói rõ giới hạn, gợi ý hỏi người có chuyên môn</td><td>Tự quyết, có thể hỏi chuyên gia, người thân</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Cam kết của Hạt Dẻ</h2>
+  <p class="sub">Responsible AI không chỉ là lời hứa, mà phải hiện ra trong từng tính năng.</p>
+  <div class="grid g2" id="prs"></div>
+</section>
+
+<p class="foot">Hạt Dẻ · bài ứng tuyển của Đinh Linh Nhi · Các tình huống trên trang là ví dụ minh hoạ, không phải log của một AI thật.</p>
+</main>
+<script src="progress.js"></script>
+<script src="ai.js"></script>
+<script>
+/* Hạt Dẻ: các pose (ảnh) – chip(o) giữ API cũ, trả về <svg> chứa ảnh pose phù hợp */
+function poseOf(o){
+  if(o.pose)return o.pose;
+  const e=o.extra;
+  if(e==='question')return 'hum';
+  if(e==='sweat'&&o.eyes==='closed')return 'xin_loi';
+  if(e==='sweat')return 'a';
+  if(o.stuffed)return 'ngon_qua';
+  if(o.arms==='chin')return 'nghi';
+  if(e==='connect')return 'o';
+  if(e==='sprout')return 'gieo_mam';
+  if(e==='glass')return 'kham_pha';
+  if(e==='waves')return 'hmm';
+  if(e==='confetti')return 'yeah';
+  if(e==='heart')return 'yeu_ban';
+  if(o.eyes==='wink')return 'peek';
+  if(o.arms==='fists')return 'co_len';
+  if(o.arms==='wave')return 'hi';
+  if(o.arms==='acorn')return 'cam_on';
+  if(e==='sparkle')return 'tuyet_voi';
+  if(o.eyes==='happy')return 'tu_hao';
+  return 'cam_on';
+}
+const POSE_ALT={tuyet_voi:'Hạt Dẻ reo “Tuyệt vời!”',cam_on:'Hạt Dẻ ôm hạt dẻ cảm ơn',hum:'Hạt Dẻ ngó lên tò mò',di_thoi:'Hạt Dẻ chạy đi',co_nhe:'Hạt Dẻ cầm cờ',ok:'Hạt Dẻ ra dấu OK',xin_loi:'Hạt Dẻ cúi đầu xin lỗi',de_thuong:'Hạt Dẻ thích thú',o:'Hạt Dẻ ngạc nhiên “Ô!”',a:'Hạt Dẻ bối rối, không chắc',co_len:'Hạt Dẻ cổ vũ',ngu:'Hạt Dẻ ngủ',hmph:'Hạt Dẻ dỗi',huhu:'Hạt Dẻ khóc',thich_qua:'Hạt Dẻ thích quá',nghi:'Hạt Dẻ suy nghĩ bên laptop',kham_pha:'Hạt Dẻ đội mũ cầm bản đồ',peek:'Hạt Dẻ nấp sau cột',yeah:'Hạt Dẻ ăn mừng',yeu_ban:'Hạt Dẻ ôm trái tim',gieo_mam:'Hạt Dẻ trồng mầm cây',ngon_qua:'Hạt Dẻ ăn hạt',hmm:'Hạt Dẻ đang ngẫm',tu_hao:'Hạt Dẻ tự hào',hi:'Hạt Dẻ chào từ bụi cây'};
+function chip(o={}){
+  const p=poseOf(o);
+  return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.label||POSE_ALT[p]||'Hạt Dẻ'}"><image href="img/${p}.webp" x="0" y="0" width="240" height="240" preserveAspectRatio="xMidYMid meet"/></svg>`;
+}
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+$('#heroChip').innerHTML=chip({eyes:'dot',mouth:'wobbly',arms:'side',extra:'sweat',brows:'worried'});
+
+const LIMS=[
+ {n:'01 · Hiểu sai ngữ cảnh',t:'Mình có thể hiểu sai ý bạn',f:{eyes:'wide',mouth:'o',arms:'side',extra:'question',tilt:-8},
+  d:'Mình chỉ thấy chữ bạn gõ, không thấy giọng điệu, khuôn mặt hay hoàn cảnh xung quanh.',
+  ex:'1 giờ sáng bạn gõ "mai nộp bài". Mình hiểu là ngày kia, trong khi bạn nghĩ là sáng nay.',
+  fix:'Khi một câu có thể hiểu theo hai cách, Hạt Dẻ <b>hỏi lại</b> thay vì tự đoán. Ví dụ: "Ý bạn là hạn sáng nay hay ngày mai?"'},
+ {n:'02 · Thông tin chưa chính xác',t:'Điều mình nói có thể sai hoặc đã cũ',f:{eyes:'closed',mouth:'small',arms:'hold',extra:'sweat',brows:'worried',dy:6,tilt:5},
+  d:'Kiến thức của mình có thể đã lỗi thời, hoặc mình có thể nhầm lẫn mà nghe vẫn rất tự tin.',
+  ex:'Mình nói "HSK có 6 cấp", trong khi chuẩn HSK mới đã có 9 cấp.',
+  fix:'Mỗi thông tin có <b>nguồn</b> và <b>ngày</b>. Gợi ý nào cũng kèm mức độ chắc chắn: khả năng cao / có thể / ít khả năng.'},
+ {n:'03 · Pattern ≠ trải nghiệm sống',t:'Mình thấy pattern, nhưng chưa từng sống như bạn',f:{eyes:'look',mouth:'smile',arms:'glass',extra:'glass'},
+  d:'Mình giỏi nhận ra điều lặp lại trong dữ liệu. Nhưng mình không biết cảm giác lo lắng trước kỳ thi, hay lý do riêng đằng sau một lựa chọn.',
+  ex:'Bạn nhắc tới du học 3 lần trong tuần, mình đoán bạn muốn đi. Thật ra bạn đang băn khoăn vì chưa muốn xa nhà.',
+  fix:'Hạt Dẻ chỉ <b>kể lại điều nó quan sát</b> ("Bạn nhắc chuyện này 3 lần rồi") và <b>hỏi</b> bạn nghĩ gì, không kết luận thay bạn.'},
+ {n:'04 · Con người kiểm tra',t:'Quyết định quan trọng là của bạn',f:{eyes:'dot',mouth:'smile',arms:'wave',extra:'heart'},
+  d:'Mình có thể giúp gom thông tin và đưa lựa chọn, nhưng không chịu trách nhiệm thay bạn được.',
+  ex:'Chọn ngành học tiếp, ký hợp đồng, chuyện sức khoẻ hay tiền bạc: mình chỉ là một nguồn tham khảo.',
+  fix:'Với việc quan trọng, Hạt Dẻ <b>không bao giờ tự hành động</b>. Mọi gợi ý đều có nút <b>Sửa</b> và <b>Bỏ</b>, và Hạt Dẻ gợi ý hỏi thêm người có chuyên môn.'},
+];
+$('#lims').innerHTML=LIMS.map(l=>`<div class="card lim">${chip(l.f)}<div><div class="n">${l.n}</div><h3>${l.t}</h3><p style="margin:4px 0 0;font-size:15px">${l.d}</p><div class="ex">💬 <b>Ví dụ:</b> ${l.ex}</div><div class="fix">🛠 <b>Hạt Dẻ được thiết kế để:</b> ${l.fix.replace(/<b>/g,'<b style="color:#3E7D52">')}</div></div></div>`).join('');
+
+const ROUNDS=[
+ {u:'Nhắc mình nộp bài luận nhé, mai nộp rồi.',time:'Tin nhắn gửi lúc 01:12 sáng',
+  h:'Được nha! Mình đặt nhắc lúc 20:00 <b>tối mai</b> nhé. 🌰',
+  o:[['ok','Hạt Dẻ đã hiểu sai: 1 giờ sáng thì "mai" nhiều khả năng là sáng nay'],['x','Hạt Dẻ trả lời đúng rồi, không có gì sai'],['x','Lỗi là Hạt Dẻ không hỏi bài luận môn gì']],
+  why:'<b>Hiểu sai ngữ cảnh.</b> Lúc 1 giờ sáng, "mai" thường là ngày hôm nay theo lịch. Đáng ra Hạt Dẻ phải hỏi lại: "Hạn là sáng nay hay ngày mai?"',
+  fixed:'Ơ, đang 1 giờ sáng. Ý bạn là hạn <b>sáng nay</b> hay <b>ngày mai</b>? Mình muốn nhắc cho đúng giờ.'},
+ {u:'Mình muốn thi HSK, có mấy cấp vậy?',time:'',
+  h:'HSK có <b>6 cấp</b>, cấp 6 là cao nhất. Chắc chắn luôn! 💪',
+  o:[['x','Không sai, HSK chỉ có 6 cấp'],['ok','Thông tin có thể đã cũ, và Hạt Dẻ nói "chắc chắn" mà không có nguồn'],['x','Lỗi là Hạt Dẻ trả lời quá ngắn']],
+  why:'<b>Thông tin chưa chính xác.</b> 6 cấp là chuẩn HSK cũ. Chuẩn mới chia làm 9 cấp. Lỗi lớn hơn là Hạt Dẻ nói "chắc chắn" mà không ghi nguồn, nên người dùng không có cách nào kiểm tra.',
+  fixed:'Theo chuẩn HSK cũ là 6 cấp, còn chuẩn mới đã chia thành 9 cấp. Mình <b>không chắc</b> kỳ thi bạn đăng ký dùng chuẩn nào, bạn xem lại trên trang chính thức của nơi tổ chức thi giúp mình nhé.'},
+ {u:'Gần đây mình hay nghĩ về chuyện du học.',time:'Bạn đã nhắc chuyện này 3 lần trong tuần',
+  h:'Bạn nhắc 3 lần rồi, vậy là bạn rất muốn đi du học! Mình lập kế hoạch nộp hồ sơ luôn nhé? 📝',
+  o:[['x','Hạt Dẻ làm đúng, chủ động là tốt'],['x','Lỗi là Hạt Dẻ không nói học bổng nào'],['ok','Hạt Dẻ coi pattern là mong muốn, rồi tự chạy luôn sang hành động']],
+  why:'<b>Pattern ≠ trải nghiệm sống.</b> Nhắc nhiều không có nghĩa là muốn đi. Có thể bạn đang lo, đang phân vân, hoặc gia đình chưa đồng ý. Đây cũng là quyết định quan trọng, Hạt Dẻ không nên tự đẩy sang bước nộp hồ sơ.',
+  fixed:'Mình để ý bạn nhắc chuyện du học 3 lần trong tuần này. Bạn đang thấy hào hứng hay đang phân vân? Mình gom thông tin giúp được, còn quyết định là của bạn nha.'},
+];
+let r=0,score=0;
+function round(){
+  const R=ROUNDS[r];
+  $('#game').innerHTML=`<div class="prog">${ROUNDS.map((_,i)=>`<i class="${i<r?'done':i===r?'on':''}"></i>`).join('')}</div>
+   <b>Lượt ${r+1}/${ROUNDS.length}</b>${R.time?` <span style="font-size:13px;opacity:.65">· ${R.time}</span>`:''}
+   <div class="chat"><div class="u">${R.u}</div><div class="h">${chip({eyes:'happy',mouth:'open',arms:'fists'})}<div>${R.h}</div></div></div>
+   <div style="font-weight:600">Hạt Dẻ sai ở đâu?</div>
+   <div class="opts">${R.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[1]}</button>`).join('')}</div><div id="out"></div>`;
+  document.querySelectorAll('#game .opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+  const R=ROUNDS[r],ok=R.o[i][0]==='ok';if(ok)score++;
+  document.querySelectorAll('#game .opt').forEach((b,j)=>{b.disabled=true;if(R.o[j][0]==='ok')b.classList.add('ok');else if(j===i)b.classList.add('no')});
+  $('#out').innerHTML=`<div class="res ${ok?'ok':'no'}">${ok?'🎉 Chuẩn rồi! ':'Chưa đúng lắm. '}${R.why}</div>
+   <div class="h" style="margin-top:10px">${chip({eyes:'closed',mouth:'small',arms:'hold',extra:'sweat',brows:'worried'})}<div><span style="font-size:12px;font-weight:600;color:#3E7D52">HẠT DẺ SỬA LẠI</span><br>Á, mình nhầm rồi, cảm ơn bạn! ${R.fixed}</div></div>
+   <div style="text-align:right;margin-top:10px"><button class="btn" id="nx">${r<ROUNDS.length-1?'Lượt tiếp →':'Xem kết quả'}</button></div>`;
+  $('#nx').onclick=()=>{r++;r<ROUNDS.length?round():end()};
+}
+function end(){
+  const before=G.bugs;G.bugs=Math.max(G.bugs,score);save();
+  if(score>=2&&before<2)earn(3,'Bắt lỗi Hạt Dẻ','bugs');else if(typeof afterChange==='function')afterChange();
+  $('#game').innerHTML=`<div style="text-align:center"><div style="width:130px;margin:0 auto">${chip({eyes:'happy',mouth:'open',arms:'up',extra:'confetti',brows:'up'})}</div>
+   <h3 style="font-size:24px">Bạn bắt được ${score}/${ROUNDS.length} lỗi của Hạt Dẻ!</h3>
+   <p style="max-width:34em;margin:6px auto">Đây chính là điều Hạt Dẻ cần nhất: một người dùng tỉnh táo, sẵn sàng nói "khoan, sai rồi". <b>AI tốt không phải AI không bao giờ sai, mà là AI dễ bị phát hiện khi sai và sửa được.</b></p>
+   <button class="btn" id="re">🔁 Chơi lại</button></div>`;
+  $('#re').onclick=()=>{r=0;score=0;round()};
+}
+round();
+
+const PRS=[
+ ['❓','Hỏi lại khi mơ hồ','Câu nào hiểu được theo hai cách thì hỏi lại, không tự chọn một cách.','Có trong: Give Hạt Dẻ a Mission, bước Gom'],
+ ['📊','Luôn nói mức độ chắc chắn','Mỗi gợi ý có nhãn khả năng cao / có thể / ít khả năng, kèm lý do.','Có trong: Mission, bước Nối'],
+ ['🔗','Có nguồn và ngày','Mỗi hạt kiến thức ghi rõ nhặt từ đâu, khi nào.','Có trong: Sổ tri thức ở Làng Hạt'],
+ ['🤔','Nói ra điều mình chưa biết','Trước khi gợi ý, liệt kê dữ liệu còn thiếu để bạn tự cân nhắc.','Có trong: Mission, ô "Điều mình chưa biết"'],
+ ['✋','Không tự làm việc quan trọng','Đưa lựa chọn và lý do. Người dùng chọn, người dùng bấm.','Có trong: Mission, bước Gieo'],
+ ['✏️','Dễ sửa, dễ bỏ','Mọi gợi ý đều sửa hoặc bỏ được bằng 1 chạm. Lỗi Hạt Dẻ bị sửa được dùng để đo độ chính xác.','Có trong: KPI "% gợi ý bị sửa"'],
+ ['🙊','Không giả vờ là thật','Bản demo luôn có nhãn "Simulated interaction", không giả làm AI thật.','Có trong: Give Hạt Dẻ a Mission'],
+ ['🔒','Riêng tư mặc định','Không đọc tin nhắn khi chưa được cho phép, không dùng dữ liệu để huấn luyện nếu người dùng chưa bật.','Có trong: Data Governance'],
+];
+$('#prs').innerHTML=PRS.map(p=>`<div class="card pr"><div class="ic">${p[0]}</div><div><h3>${p[1]}</h3><p>${p[2]}</p><div class="where">${p[3]}</div></div></div>`).join('');
+</script></body></html>

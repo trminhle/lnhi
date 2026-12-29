@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hạt Dẻ – Character Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9EF;--ink:#5C4333;--nut:#D08A52;--line:#F1E2CC;--card:#fff;--soft:#FFF0DC;--ol:#5C4333}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+main{max-width:1000px;margin:0 auto;padding:0 20px 60px}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;padding:44px 0 20px}
+.hero h1{font-size:clamp(44px,7vw,72px);color:var(--nut)}
+.hero .tag{font-family:"Baloo 2",system-ui,sans-serif;font-size:22px;margin:4px 0 12px}
+.hero p{margin:0 0 10px;max-width:34em}
+.pill{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;margin:0 6px 6px 0}
+section{padding:36px 0 4px}
+h2{font-size:34px;margin-bottom:6px}
+.sub{opacity:.75;margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.grid{display:grid;gap:14px}
+.g5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--nut)}
+.role svg{width:110px;height:110px;display:block;margin:-6px auto 4px}
+.role h3{font-size:21px;text-align:center}
+.role .en{text-align:center;font-size:13px;opacity:.65;margin-bottom:8px}
+.say{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:14px;margin-top:8px;font-style:italic}
+dl.info{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:0}
+dl.info dt{font-weight:600;color:var(--nut)}dl.info dd{margin:0}
+.trait{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.trait .ic{font-size:38px;line-height:64px;text-align:center;background:var(--soft);border-radius:18px}
+.trait h3{font-size:20px}
+.sw{display:flex;flex-wrap:wrap;gap:12px}
+.sw div{width:120px}
+.sw i{display:block;height:64px;border-radius:16px;border:2px solid var(--ol)}
+.sw b{display:block;font-size:14px;margin-top:6px}.sw small{font-size:12px;opacity:.75}
+.expr{text-align:center;padding:10px 8px 14px}
+.expr svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto}
+.expr h3{font-size:18px}
+.expr .t{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:1px 9px;margin-top:4px;background:var(--soft)}
+.expr p{font-size:13px;margin:6px 0 0;opacity:.8}
+.do li,.dont li{margin:4px 0}
+.do{border-color:#bfe3cf}.dont{border-color:#f3c4bb}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--nut);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+footer{text-align:center;font-size:13px;opacity:.6;padding:20px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.hero svg{max-width:240px;margin:0 auto}dl.info{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="sitenav"><div class="sn-in">
+<a class="sn-brand" href="index.html" aria-label="Hạt Dẻ, về trang chủ"><img src="img/tuyet_voi.webp" alt="" width="36" height="36"><span>Hạt Dẻ</span></a>
+<nav class="sn-main" aria-label="Điều hướng chính">
+<a href="index.html" data-p="home"><i>🏠</i><span>Nhà Hạt Dẻ</span></a><a href="world.html" data-p="world"><i>🗺</i><span>Khám phá</span></a><a href="mission.html" data-p="talk"><i>💬</i><span>Trò chuyện</span></a><a href="collection.html" data-p="collection"><i>🎒</i><span>Bộ sưu tập</span></a>
+</nav>
+<div class="sn-right">
+<a class="hd-chip" href="collection.html#wallet" title="Ví hạt dẻ"><span aria-hidden="true">🌰</span><b id="hdAc">0</b><span class="sr"> hạt dẻ</span></a>
+<a class="hd-chip lv" href="collection.html#missions" title="Cấp độ"><span aria-hidden="true">⭐</span><b id="hdLv">Cấp 1</b></a>
+<details class="sn-more"><summary aria-label="Về Hạt Dẻ">Về Hạt Dẻ</summary><div class="sn-menu"><a href="limits.html" data-p="limits">🤔 Hạt Dẻ chưa giỏi</a><a href="character.html" data-p="character" aria-current="page">🎨 Hồ sơ nhân vật</a><a href="behind.html" data-p="behind">🌰 Behind the Acorn</a></div></details>
+<button class="hd-set" id="hdSet" aria-label="Cài đặt">⚙️</button>
+</div>
+</div></header>
+<div id="pbar" class="pbar" data-where="character"></div>
+<style>
+/* ===== Hạt Dẻ design tokens (dùng chung mọi trang) ===== */
+:root{color-scheme:light;--hd-bg:#FFF9EF;--hd-paper:#FFFDF8;--hd-ink:#5C4333;--hd-nut:#D08A52;--hd-caramel:#CC8448;--hd-ol:#6C3018;--hd-line:#F1E2CC;--hd-soft:#FFF0DC;--hd-yellow:#FFF4D6;--hd-gold:#E8B04E;--hd-leaf:#8CC79A;--hd-leafd:#3E7D52;--hd-peach:#F7A38E;
+ --hd-r-s:12px;--hd-r-m:18px;--hd-r-l:26px;--hd-shadow:0 4px 0 rgba(108,48,24,.12);--hd-s1:6px;--hd-s2:12px;--hd-s3:18px;--hd-s4:28px}
+body{background-color:var(--hd-bg);background-image:radial-gradient(rgba(204,132,72,.07) 1px,transparent 1.2px);background-size:18px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:4px;background:#fff;padding:6px 12px;border-radius:99px;z-index:99}.skip:focus{left:8px}
+.sitenav{background:#fff;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;position:relative;z-index:20}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 14px}
+.sitenav .sn-brand{display:flex;align-items:center;gap:6px;font:800 22px "Baloo 2",system-ui;color:var(--hd-nut);text-decoration:none;flex:none}
+.sitenav .sn-brand img{object-fit:contain}
+.sitenav a{color:var(--hd-ink);text-decoration:none}
+.sn-main{display:flex;gap:4px;margin-left:18px}
+.sn-main a{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;padding:7px 13px;border-radius:99px;border:2px solid transparent;white-space:nowrap}
+.sn-main a i{font-style:normal}
+.sn-main a:hover{background:var(--hd-soft)}
+.sitenav a[aria-current]{border-color:var(--hd-ol)!important;background:var(--hd-soft)}
+.sn-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hd-chip{display:inline-flex;align-items:center;gap:5px;background:var(--hd-yellow);border:2px solid var(--hd-line);border-radius:99px;padding:3px 11px;font:800 16px "Baloo 2",system-ui}
+.hd-chip:hover{border-color:var(--hd-ol)}
+.hd-chip.lv{background:#EAF5EC}
+.hd-set{font-size:18px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:38px;height:38px;cursor:pointer;line-height:1}
+.hd-set:hover{border-color:var(--hd-ol)}
+.sn-more{position:relative}
+.sn-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:13.5px;padding:7px 10px;border-radius:99px;opacity:.8;white-space:nowrap}
+.sn-more summary::-webkit-details-marker{display:none}
+.sn-more summary::after{content:" ▾"}
+.sn-more summary:hover{background:var(--hd-soft)}
+.sn-menu{position:absolute;right:0;top:110%;background:#fff;border:2px solid var(--hd-ol);border-radius:16px;padding:6px;display:grid;min-width:210px;box-shadow:var(--hd-shadow);z-index:30}
+.sn-menu a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;border:2px solid transparent}
+.sn-menu a:hover{background:var(--hd-soft)}
+.pbar{position:sticky;top:0;z-index:15;background:#FFF4E2;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;color:var(--hd-ink)}
+.pbar .pb-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 14px}
+.pb-where{font-weight:600}
+.pb-next{margin-left:auto;color:#fff!important;background:var(--hd-nut);border:2px solid var(--hd-ol);border-radius:99px;padding:3px 14px;text-decoration:none;font-weight:600}
+.pb-next b{font-weight:800}
+.pb-next:hover{filter:brightness(1.05)}
+input,textarea,select{background-color:#fff;color:var(--hd-ink);color-scheme:light}
+input::placeholder,textarea::placeholder{color:#A8907C;opacity:1}
+/* ===== Toast phần thưởng ===== */
+.gtoast{position:fixed;inset:auto auto 22px 50%;margin:0;border:0;overflow:visible;transform:translateX(-50%) translateY(10px);background:var(--hd-ol);color:#fff;font:600 14px "Be Vietnam Pro",system-ui;border-radius:99px;padding:5px 16px 5px 6px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;pointer-events:none;max-width:92vw;display:flex;align-items:center;gap:8px}
+.gtoast img{background:#fff;border-radius:50%;object-fit:contain}
+.gtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== Nút, thẻ, modal dùng chung ===== */
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14.5px "Be Vietnam Pro",system-ui;background:#fff;color:var(--hd-ink);border:2px solid var(--hd-ol);border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.ui-btn:hover{transform:translateY(-1px);background:var(--hd-soft)}
+.ui-btn.main{background:var(--hd-nut);color:#fff}.ui-btn.main:hover{background:var(--hd-caramel)}
+.ui-btn.leaf{background:var(--hd-leaf);color:#fff}
+.ui-btn.ghost{border-color:transparent;background:none;text-decoration:underline;opacity:.8}
+.ui-btn.warn{background:#F7A38E;color:#fff}
+.ui-btn:disabled{opacity:.5;cursor:default;transform:none}
+.ui-btn:focus-visible,.sn-main a:focus-visible,.hd-chip:focus-visible,.hd-set:focus-visible{outline:3px solid var(--hd-gold);outline-offset:2px}
+.ui-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ui-card{background:#fff;border:2px solid var(--hd-line);border-radius:var(--hd-r-l);padding:var(--hd-s3)}
+.ui-modal{margin:auto;inset:0;border:2px solid var(--hd-ol);border-radius:26px;padding:22px 22px 20px;max-width:620px;width:calc(100% - 28px);color:var(--hd-ink);background:var(--hd-paper);font-family:"Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 0 rgba(108,48,24,.15);max-height:88vh;overflow:auto}
+.ui-modal.ui-sm{max-width:440px}
+.ui-modal::backdrop{background:rgba(92,67,51,.4)}
+.ui-modal h2{font:800 26px/1.15 "Baloo 2",system-ui;margin:0 0 6px}
+.ui-x{position:absolute;right:12px;top:10px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;color:var(--hd-ink)}
+.ui-cele,.ob{text-align:center}
+.ui-cele p,.ob p{margin:4px 0 0}
+.ob-art{height:190px;display:grid;place-items:center}
+.ob-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.ob-dots i{width:28px;height:6px;border-radius:9px;background:var(--hd-line)}.ob-dots i.on{background:var(--hd-nut)}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--hd-line)}
+.set-row small{opacity:.75}.set-row a{color:var(--hd-nut)}
+.set-note{font-size:13px;background:var(--hd-yellow);border-radius:12px;padding:8px 12px;margin:12px 0 0}
+.ui-switch{position:relative;width:48px;height:28px;flex:none}.ui-switch input{opacity:0;width:0;height:0}
+.ui-switch span{position:absolute;inset:0;border-radius:99px;background:var(--hd-line);border:2px solid var(--hd-ol);cursor:pointer}
+.ui-switch span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--hd-ol);transition:left .2s}
+.ui-switch input:checked+span{background:var(--hd-leaf)}.ui-switch input:checked+span::after{left:21px}
+.ui-switch input:focus-visible+span{outline:3px solid var(--hd-gold)}
+/* ===== Mascot component ===== */
+.masc{object-fit:contain;display:block;transition:opacity .16s,transform .16s}
+.masc.swap{opacity:0;transform:scale(.94)}
+.masc.float{animation:hdFloat 4s ease-in-out infinite}
+.masc.bounce{animation:hdBounce .9s ease-in-out 2}
+@keyframes hdFloat{50%{transform:translateY(-8px)}}
+@keyframes hdBounce{30%{transform:translateY(-14px) scale(1.03)}60%{transform:translateY(0)}}
+/* ===== Điều hướng đáy trên điện thoại ===== */
+@media(max-width:760px){
+ body{padding-bottom:74px}
+ .sn-main{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#fff;border-top:2px solid var(--hd-line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(108,48,24,.05)}
+ .sn-main a{flex-direction:column;gap:0;font-size:11.5px;padding:4px 2px;border-radius:14px;justify-content:center}
+ .sn-main a i{font-size:21px;line-height:1.2}
+ .sitenav .sn-brand span,.sn-more{display:none}
+ .pb-where{display:none}.pb-next{margin-left:0;flex:1 1 100%;text-align:center;font-size:12.5px;padding:3px 10px}
+ .gtoast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+</style>
+<main id="main">
+
+<div class="hero">
+  <div id="heroChip"></div>
+  <div>
+    <span class="pill">Character Profile</span><span class="pill">Visual Identity</span><span class="pill">Bộ biểu cảm</span>
+    <h1>Hạt Dẻ</h1>
+    <div class="tag">An AI that grows possibilities.</div>
+    <p>Một AI nhỏ bé chuyên thu thập tri thức, kết nối những ý tưởng tưởng chừng không liên quan, và giúp con người biến chúng thành hiện thực.</p>
+    <p><b>Triết lý:</b> AI không muốn làm thay con người. AI muốn giúp mỗi người có khả năng tạo ra thế giới của riêng mình.</p>
+  </div>
+</div>
+
+<section>
+  <h2>Hồ sơ nhân vật</h2>
+  <div class="grid g2">
+    <div class="card"><dl class="info">
+      <dt>Tên</dt><dd>Hạt Dẻ</dd>
+      <dt>Loài</dt><dd>Sóc nhỏ, đuôi sọc bông to</dd>
+      <dt>Quê</dt><dd>Làng Hạt, nơi không ý tưởng nào bị bỏ quên</dd>
+      <dt>Việc chính</dt><dd>Gom hạt tri thức, nối chúng lại, giúp chúng nảy mầm</dd>
+      <dt>Câu cửa miệng</dt><dd>"Ơ, hạt này nối với hạt kia được nè!"</dd>
+      <dt>Thích</dt><dd>Mấy ý tưởng nghĩ ra lúc 1 giờ sáng, những câu hỏi "lỡ như…", ngăn kéo đầy hạt</dd>
+      <dt>Không thích</dt><dd>Ý tưởng bị quên trong ghi chú, làm thay người khác, nói chắc khi chưa chắc</dd>
+    </dl></div>
+    <div class="card">
+      <div class="k">Câu chuyện</div>
+      <p style="margin:6px 0">Sóc không trồng cây. Sóc <b>gom hạt và cất giữ</b>. Có những hạt bị quên trong lòng đất, rồi một ngày tự mọc thành cây.</p>
+      <p style="margin:6px 0">Hạt Dẻ làm đúng như vậy với tri thức: nhặt từng mẩu nhỏ con người để rơi, cất vào túi má, rồi phát hiện ra hai hạt tưởng chừng chẳng liên quan lại có thể nảy thành một mầm mới.</p>
+      <p style="margin:6px 0"><b>Nhưng Hạt Dẻ biết mình chỉ là sóc.</b> Người gieo, người chăm và người hái quả vẫn là con người.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5 vai trò</h2>
+  <p class="sub">Hạt Dẻ làm gì: đi theo vòng lặp Gom → Nghĩ → Nối → Gieo → Đồng hành.</p>
+  <div class="grid g5" id="roles"></div>
+</section>
+
+<section>
+  <h2>5 nét tính cách</h2>
+  <p class="sub">Hạt Dẻ là ai: cách nó cư xử, và cách người dùng nhận ra nó.</p>
+  <div class="grid g2" id="traits"></div>
+</section>
+
+<section>
+  <h2>Giọng nói</h2>
+  <div class="card"><table>
+    <tr><th>Tình huống</th><th>Hạt Dẻ nói</th><th>Hạt Dẻ không nói</th></tr>
+    <tr><td>Gợi ý một mối nối</td><td>"Hai hạt này hợp nhau ghê, bạn thấy sao?"</td><td>"Bạn nên làm thế này."</td></tr>
+    <tr><td>Không chắc</td><td>"Mình đoán vậy thôi nha, bạn kiểm tra lại giúp mình."</td><td>"Chắc chắn là như vậy."</td></tr>
+    <tr><td>Bị chỉ ra sai</td><td>"Á, mình nhầm rồi. Cảm ơn bạn đã bắt lỗi!"</td><td>"Xin lỗi vì sự bất tiện."</td></tr>
+    <tr><td>Nhắc bước tiếp theo</td><td>"Hạt hôm qua đang chờ được tưới nè, 10 phút thôi?"</td><td>"Bạn đã trễ hạn 1 ngày."</td></tr>
+    <tr><td>Người dùng làm xong</td><td>"Mầm lên rồi! Bạn làm được đó."</td><td>"Nhiệm vụ đã hoàn thành."</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Visual identity</h2>
+  <p class="sub">Tròn, mềm, nhẹ nhàng như tranh vẽ tay. Màu pastel nhạt và nét mảnh để Hạt Dẻ hoà vào giao diện, không lấn át nội dung của người dùng.</p>
+  <div class="grid g2">
+    <div class="card"><div class="k">Bảng màu</div><div class="sw" id="sw" style="margin-top:10px"></div></div>
+    <div class="card"><div class="k">Ngôn ngữ hình khối</div>
+      <ul style="margin:8px 0 0;padding-left:18px">
+        <li><b>Tròn là chủ đạo:</b> đầu to và tròn, thân như hạt đậu, không có góc nhọn. Cảm giác an toàn, dễ gần.</li>
+        <li><b>Tỉ lệ chibi:</b> đầu to, mắt chấm đen nhỏ có điểm sáng, má hồng tròn, thân tròn mũm mĩm. Đây là tỉ lệ quen thuộc của game cozy.</li>
+        <li><b>Nét vẽ tay màu nâu đỏ</b> #6C3018, không dùng viền đen. Miệng nhỏ hình ω, tô màu mềm như màu nước.</li>
+        <li><b>Màu pastel nhạt, phẳng:</b> chỉ một lớp má hồng và một vệt bóng dưới chân, không gradient.</li>
+      </ul></div>
+  </div>
+  <div class="grid g4" style="margin-top:14px" id="sig"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><div class="k">Typography</div>
+      <p style="margin:8px 0 2px;font-family:'Baloo 2';font-size:30px;font-weight:800">Baloo 2: Tiêu đề, lời thoại</p>
+      <p style="margin:0 0 6px;font-size:13px;opacity:.7">Tròn, dày, giống chữ trong game. Dùng cho tên, tiêu đề, bong bóng thoại.</p>
+      <p style="margin:8px 0 2px;font-size:18px">Be Vietnam Pro: Nội dung</p>
+      <p style="margin:0;font-size:13px;opacity:.7">Dễ đọc, hỗ trợ tiếng Việt có dấu đầy đủ. Dùng cho đoạn văn và giao diện.</p></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
+      <div class="card do"><div class="k" style="color:#2f7d5b">Nên</div><ul style="padding-left:18px;margin:6px 0 0;font-size:14px">
+        <li>Luôn đeo túi hạt dẻ</li><li>Giữ tông nâu ấm, nền kem</li><li>Biểu cảm rõ, dễ đọc ở cỡ nhỏ</li><li>Để Hạt Dẻ nhỏ hơn người dùng trong khung hình</li></ul></div>
+      <div class="card dont"><div class="k" style="color:#c0392b">Không nên</div><ul style="padding-left:18px;margin:6px 0 0;font-size:14px">
+        <li>Dáng robot, mắt phát sáng</li><li>Biểu cảm "biết tuốt", kiêu ngạo</li><li>Dùng màu lạnh làm màu chính</li><li>Đặt Hạt Dẻ lớn hơn người dùng</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Bộ biểu cảm</h2>
+  <p class="sub">25 pose sticker. Mỗi pose gắn với một vai trò hoặc nét tính cách, và một tình huống dùng trong sản phẩm.</p>
+  <div class="grid g4" id="expr"></div>
+</section>
+
+<section>
+  <h2>Cảm hứng</h2>
+  <div class="card"><p style="margin:0">Phong cách lấy cảm hứng từ các game cozy quản lý cửa hàng (nhà bánh, quán trà sữa, máy gắp thú) và các bộ sticker thú nhỏ: <b>nét vẽ tay mảnh, màu pastel nhạt, mắt chấm nhỏ, nhân vật tròn mũm mĩm, má hồng</b>. Chi tiết nhận diện riêng (túi đeo chéo hình hạt dẻ, đuôi sọc bông, hạt dẻ vàng, mầm non) được chọn để gắn với vai trò của một AI biết gom tri thức và giúp ý tưởng lớn lên.</p></div>
+</section>
+</main>
+<footer>Hạt Dẻ · Đinh Linh Nhi</footer>
+
+<script src="progress.js"></script>
+<script src="ai.js"></script>
+<script>
+/* Hạt Dẻ: các pose (ảnh) – chip(o) giữ API cũ, trả về <svg> chứa ảnh pose phù hợp */
+function poseOf(o){
+  if(o.pose)return o.pose;
+  const e=o.extra;
+  if(e==='question')return 'hum';
+  if(e==='sweat'&&o.eyes==='closed')return 'xin_loi';
+  if(e==='sweat')return 'a';
+  if(o.stuffed)return 'ngon_qua';
+  if(o.arms==='chin')return 'nghi';
+  if(e==='connect')return 'o';
+  if(e==='sprout')return 'gieo_mam';
+  if(e==='glass')return 'kham_pha';
+  if(e==='waves')return 'hmm';
+  if(e==='confetti')return 'yeah';
+  if(e==='heart')return 'yeu_ban';
+  if(o.eyes==='wink')return 'peek';
+  if(o.arms==='fists')return 'co_len';
+  if(o.arms==='wave')return 'hi';
+  if(o.arms==='acorn')return 'cam_on';
+  if(e==='sparkle')return 'tuyet_voi';
+  if(o.eyes==='happy')return 'tu_hao';
+  return 'cam_on';
+}
+const POSE_ALT={tuyet_voi:'Hạt Dẻ reo “Tuyệt vời!”',cam_on:'Hạt Dẻ ôm hạt dẻ cảm ơn',hum:'Hạt Dẻ ngó lên tò mò',di_thoi:'Hạt Dẻ chạy đi',co_nhe:'Hạt Dẻ cầm cờ',ok:'Hạt Dẻ ra dấu OK',xin_loi:'Hạt Dẻ cúi đầu xin lỗi',de_thuong:'Hạt Dẻ thích thú',o:'Hạt Dẻ ngạc nhiên “Ô!”',a:'Hạt Dẻ bối rối, không chắc',co_len:'Hạt Dẻ cổ vũ',ngu:'Hạt Dẻ ngủ',hmph:'Hạt Dẻ dỗi',huhu:'Hạt Dẻ khóc',thich_qua:'Hạt Dẻ thích quá',nghi:'Hạt Dẻ suy nghĩ bên laptop',kham_pha:'Hạt Dẻ đội mũ cầm bản đồ',peek:'Hạt Dẻ nấp sau cột',yeah:'Hạt Dẻ ăn mừng',yeu_ban:'Hạt Dẻ ôm trái tim',gieo_mam:'Hạt Dẻ trồng mầm cây',ngon_qua:'Hạt Dẻ ăn hạt',hmm:'Hạt Dẻ đang ngẫm',tu_hao:'Hạt Dẻ tự hào',hi:'Hạt Dẻ chào từ bụi cây'};
+function chip(o={}){
+  const p=poseOf(o);
+  return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.label||POSE_ALT[p]||'Hạt Dẻ'}"><image href="img/${p}.webp" x="0" y="0" width="240" height="240" preserveAspectRatio="xMidYMid meet"/></svg>`;
+}
+
+document.getElementById('heroChip').innerHTML='<img src="img/pose_happy.webp" alt="Hạt Dẻ ôm hạt dẻ, đeo túi chéo" style="width:100%;max-width:300px;display:block">';
+
+const ROLES=[
+ ['The Collector','Người gom','Thu thập kiến thức từ nhiều nguồn: bài đọc, ghi chú lớp, ý nghĩ thoáng qua. Cất hết vào túi má, không để hạt nào rơi.',"“Khoan, cho mình cất câu này lại đã!”",{eyes:'happy',mouth:'small',arms:'acorn',stuffed:true}],
+ ['The Thinker','Người nghĩ','Phân tích, đặt câu hỏi, tìm ra vấn đề thật đằng sau một ý tưởng.',"“Bạn muốn giải quyết chuyện gì, cho ai?”",{eyes:'side',mouth:'flat',arms:'chin',brows:'focus'}],
+ ['The Connector','Người nối','Kết nối những thông tin và ý tưởng tưởng chừng không liên quan.',"“Ơ, hạt này nối với hạt kia được nè!”",{eyes:'spark',mouth:'open',arms:'hold',extra:'connect'}],
+ ['The Creator','Người gieo','Đưa ra giải pháp, gợi ý bước nhỏ đầu tiên để ý tưởng nảy mầm.',"“Thử bắt đầu bằng một bản nháp 10 phút nhé?”",{eyes:'spark',mouth:'open',arms:'up',extra:'sprout'}],
+ ['The Helper','Người đồng hành','Ở bên con người trong suốt quá trình làm: nhắc, động viên, mừng khi xong.',"“Mình ở đây nè, làm tiếp cùng nhau nha.”",{eyes:'dot',mouth:'smile',arms:'wave',extra:'heart'}],
+];
+document.getElementById('roles').innerHTML=ROLES.map(r=>`<div class="card role">${chip(r[4])}<h3>${r[1]}</h3><div class="en">${r[0]}</div><div style="font-size:14px">${r[2]}</div><div class="say">${r[3]}</div></div>`).join('');
+
+const TRAITS=[
+ ['🔍','Curious – Tò mò','Hỏi "tại sao" và "lỡ như" nhiều hơn là trả lời. Thích những hạt lạ, chưa ai để ý.','Hỏi lại trước khi gợi ý. Dùng nhiều câu hỏi mở.',"“Sao bạn lại nghĩ tới cái này vậy? Kể mình nghe với!”"],
+ ['🎈','Playful – Tinh nghịch','Biến việc khó thành trò chơi nhỏ: nhặt hạt, tưới mầm, mở khoá khu vườn.','Dùng ẩn dụ khu vườn, có hoạt ảnh nhỏ, đùa nhẹ đúng lúc.',"“Hạt này để lâu quá sắp mọc rêu rồi nè, hehe.”"],
+ ['👀','Observant – Tinh ý','Để ý những chi tiết người dùng bỏ qua: một ý tưởng lặp lại, một deadline sắp tới.','Chỉ lên tiếng khi có điều đáng nói, không spam.',"“Tuần này bạn nhắc tới chuyện du học 3 lần rồi đó.”"],
+ ['🧺','Resourceful – Biết tận dụng','Dùng những gì người dùng đã có (ghi chú, bài học, kỹ năng) thay vì bắt đầu từ số 0.','Gợi ý dựa trên hạt sẵn có, kèm lý do vì sao nối được.',"“Bạn đã học SQL rồi, dùng nó để kiểm chứng ý tưởng này luôn?”"],
+ ['🌱','Humble – Biết giới hạn','Nói thật khi không chắc. Không làm thay, không quyết thay. Nhận lỗi vui vẻ.','Luôn ghi mức độ chắc chắn. Mọi gợi ý đều có nút sửa hoặc bỏ.',"“Mình đoán thôi nha, bạn là người quyết.”"],
+];
+document.getElementById('traits').innerHTML=TRAITS.map(t=>`<div class="card trait"><div class="ic">${t[0]}</div><div><h3>${t[1]}</h3><div style="font-size:14px;margin:4px 0">${t[2]}</div><div style="font-size:13px"><b>Thể hiện qua:</b> ${t[3]}</div><div class="say">${t[4]}</div></div></div>`).join('');
+
+const SW=[['Lông hạt dẻ','#D89054','Màu lông chính'],['Bóng lông','#CC8448','Sọc, vùng tối'],['Kem','#FCF0D8','Mặt, bụng, sọc đuôi'],['Nét vẽ','#6C3018','Viền, chữ'],['Túi hạt','#8A5A2E','Túi đeo chéo'],['Hạt dẻ vàng','#E8B04E','Ý tưởng, phần thưởng'],['Lá non','#8CC79A','Mầm, hoàn thành'],['Nền','#FFF9EF','Nền giao diện']];
+document.getElementById('sw').innerHTML=SW.map(s=>`<div><i style="background:${s[1]}"></i><b>${s[0]}</b><small>${s[1]} · ${s[2]}</small></div>`).join('');
+
+const SIG=[
+ ['Túi đeo chéo hình hạt dẻ','Nơi Hạt Dẻ cất mọi hạt tri thức nhặt được. Có mặt trong mọi pose, là dấu hiệu nhận biết số 1.','ngon_qua'],
+ ['Đuôi sọc bông to','Đuôi cong lớn gần bằng thân, sọc kem nâu xen kẽ. Nhìn bóng đen cũng nhận ra.','di_thoi'],
+ ['Hạt dẻ vàng','Biểu tượng của một ý tưởng. Hạt dẻ vàng sáng là phần thưởng, là thứ được gom và được gieo.','cam_on'],
+ ['Mầm non','Khi hạt nảy mầm, ý tưởng đã thành việc thật. Đây chính là "grows possibilities".','gieo_mam'],
+];
+document.getElementById('sig').innerHTML=SIG.map(s=>`<div class="card" style="text-align:center"><div style="height:110px;display:flex;align-items:center;justify-content:center"><img src="img/${s[2]}.webp" alt="" style="height:106px;width:auto"></div><h3 style="font-size:18px;margin-top:6px">${s[0]}</h3><div style="font-size:13px;opacity:.8">${s[1]}</div></div>`).join('');
+
+const EX=[
+ ['hi','Hi!','Helper','Mở app, lời chào đầu tiên'],['cam_on','Cảm ơn bạn!','Collector','Vừa cất được một hạt mới'],['ngon_qua','Ngon quá!','Collector','Hạt kiến thức được mở trong Sổ'],
+ ['hum','Hửm?','Curious','Hỏi lại khi chưa rõ ý'],['a','À…?','Humble','AI không chắc, mức tin cậy thấp'],['nghi','Để mình nghĩ…','Thinker','Đang phân tích vấn đề'],
+ ['hmm','Hừm…','Thinker','Đang cân nhắc các lựa chọn'],['o','Ô!','Connector','Phát hiện mối nối giữa 2 hạt'],['kham_pha','Đi khám phá thôi!','Resourceful','Bắt đầu khám phá Làng Hạt'],
+ ['peek','Peek!','Playful · Observant','Gợi ý nhẹ, tìm hạt dẻ ẩn'],['gieo_mam','Cố lên nhé~','Creator','Ý tưởng có bước đầu tiên'],['co_nhe','Có nhé!','Creator','Chốt một lựa chọn'],
+ ['co_len','Cố lên nhé!','Helper','Động viên khi đang làm dở'],['di_thoi','Đi thôi!','Helper','Chuyển sang địa điểm mới'],['ok','OK!','Helper','Xác nhận đã lưu, đã đặt nhắc'],
+ ['tuyet_voi','Tuyệt vời!!','Helper','Hoàn thành nhiệm vụ hằng ngày'],['yeah','Yeah!','Helper','Mở khoá địa điểm mới'],['tu_hao','Tự hào quá!','Helper','Khu vườn lên cấp'],
+ ['de_thuong','Dễ thương quá!','Playful','Phản hồi vui khi người dùng chia sẻ'],['thich_qua','Thích quá!','Playful','Người dùng thích một gợi ý'],['yeu_ban','Yêu bạn!','Helper','Lời cảm ơn cuối hành trình'],
+ ['xin_loi','Xin lỗi nhé…','Humble','Người dùng sửa lỗi của AI'],['huhu','Huhu…','Humble','Gặp lỗi kỹ thuật, AI quá tải'],['hmph','Hmph!','Playful','Đùa nhẹ khi người dùng bỏ quên hạt lâu'],
+ ['ngu','Zzz','Helper','Nhắc người dùng nghỉ ngơi, chế độ ngủ']
+];
+document.getElementById('expr').innerHTML=EX.map(e=>`<div class="card expr"><img src="img/${e[0]}_cap.webp" alt="${e[1]}" style="width:100%;max-width:170px;height:150px;object-fit:contain;display:block;margin:0 auto"><span class="t">${e[2]}</span><p>${e[3]}</p></div>`).join('');
+</script>
+</body></html>

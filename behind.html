@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behind the Acorn – Hạt Dẻ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9EF;--ink:#5C4333;--nut:#D08A52;--line:#F1E2CC;--soft:#FFF0DC;--ol:#5C4333;--leaf:#8CC79A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.12;margin:0}
+.top{background:#F6C68B;border-bottom:2px solid var(--ol)}
+.top .in{max-width:980px;margin:0 auto;padding:44px 20px 34px;display:grid;grid-template-columns:1fr 190px;gap:20px;align-items:center}
+.eyebrow{font:800 15px "Baloo 2",system-ui,sans-serif;letter-spacing:.18em;color:#7A5236}
+.top h1{font-size:clamp(42px,7vw,76px);color:#fff;-webkit-text-stroke:2px var(--ol);paint-order:stroke fill;letter-spacing:.02em}
+.top p{margin:8px 0 0;max-width:36em;font-size:17px}
+.top svg{width:190px}
+nav.toc{position:sticky;top:42px;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+nav.toc .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav.toc a{flex:none;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:5px 12px;border-radius:99px;border:2px solid transparent}
+nav.toc a:hover,nav.toc a.on{border-color:var(--ol);background:#fff}
+main{max-width:980px;margin:0 auto;padding:8px 20px 60px}
+section{padding:42px 0 8px}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-bottom:14px}
+.sh .no{font:800 46px "Baloo 2",system-ui,sans-serif;color:#F1D3AE;-webkit-text-stroke:1.5px var(--ol);line-height:1}
+.sh .k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nut)}
+.sh h2{font-size:clamp(26px,4vw,36px)}
+.lead{font-size:18px;margin:0 0 14px;max-width:42em}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.big{font:800 36px "Baloo 2",system-ui,sans-serif;color:var(--nut);line-height:1}
+.stat small{display:block;font-size:13px;margin-top:4px}
+.ps{background:#FFFBEA;border:2px solid #F6E2A6;border-radius:20px;padding:16px 18px;font-size:18px}
+.ps b{color:#9A5A25}
+.persona{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.persona .av{width:120px;height:120px;border-radius:50%;background:var(--soft);border:2px solid var(--ol);display:grid;place-items:center;font-size:60px}
+dl.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 0;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--nut)}dl.kv dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--nut)}
+tr:last-child td{border-bottom:0}
+.val h3{font-size:19px;margin:6px 0 4px}
+.val .ic{font-size:30px}
+.val p{margin:0;font-size:14.5px}
+.vs{font-size:13px;opacity:.75;margin-top:6px}
+details{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 16px;margin-top:12px}
+details[open]{border-color:var(--ol)}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";color:var(--nut)}
+details[open] summary::before{content:"－ "}
+details .body{padding-top:8px;font-size:14.5px}
+.loopwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center}
+.lp{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.lp:last-child{border:0}
+.lp .n{width:34px;height:34px;border-radius:50%;background:var(--nut);color:#fff;font:800 16px "Baloo 2",system-ui,sans-serif;display:grid;place-items:center}
+.lp p{margin:0;font-size:14.5px}
+.dd{display:grid;grid-template-columns:1fr;gap:12px}
+.dec{display:grid;grid-template-columns:160px 1fr;gap:14px}
+.dec .m{font-weight:600}
+.dec .m small{display:block;font-weight:400;font-size:12px;color:var(--nut);text-transform:uppercase;letter-spacing:.05em}
+.dec p{margin:0;font-size:14.5px}
+.dec .alt{font-size:13px;opacity:.75;margin-top:4px}
+.role td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 9px;margin:1px 2px 1px 0}
+.me{background:#F7E3CF}.ai{background:#E3EEF7}.both{background:#E6F2EA}
+.note{background:var(--soft);border-radius:16px;padding:12px 16px;font-size:14.5px;margin-top:12px}
+.mylist{margin:4px 0 0;padding-left:18px}.mylist li{margin:7px 0;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;border:2px solid var(--ol);border-radius:99px;padding:6px 14px;background:#fff}
+.links a:hover{background:var(--soft)}
+.src{font-size:12.5px;opacity:.75;margin-top:10px}
+.src a{color:inherit}
+footer{text-align:center;font-size:13px;opacity:.65;padding:24px}
+@media(max-width:720px){.top .in{grid-template-columns:1fr;text-align:center}.top svg{margin:0 auto;width:150px}.persona{grid-template-columns:1fr}.loopwrap{grid-template-columns:1fr}.dec{grid-template-columns:1fr;gap:4px}dl.kv{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<header class="sitenav"><div class="sn-in">
+<a class="sn-brand" href="index.html" aria-label="Hạt Dẻ, về trang chủ"><img src="img/tuyet_voi.webp" alt="" width="36" height="36"><span>Hạt Dẻ</span></a>
+<nav class="sn-main" aria-label="Điều hướng chính">
+<a href="index.html" data-p="home"><i>🏠</i><span>Nhà Hạt Dẻ</span></a><a href="world.html" data-p="world"><i>🗺</i><span>Khám phá</span></a><a href="mission.html" data-p="talk"><i>💬</i><span>Trò chuyện</span></a><a href="collection.html" data-p="collection"><i>🎒</i><span>Bộ sưu tập</span></a>
+</nav>
+<div class="sn-right">
+<a class="hd-chip" href="collection.html#wallet" title="Ví hạt dẻ"><span aria-hidden="true">🌰</span><b id="hdAc">0</b><span class="sr"> hạt dẻ</span></a>
+<a class="hd-chip lv" href="collection.html#missions" title="Cấp độ"><span aria-hidden="true">⭐</span><b id="hdLv">Cấp 1</b></a>
+<details class="sn-more"><summary aria-label="Về Hạt Dẻ">Về Hạt Dẻ</summary><div class="sn-menu"><a href="limits.html" data-p="limits">🤔 Hạt Dẻ chưa giỏi</a><a href="character.html" data-p="character">🎨 Hồ sơ nhân vật</a><a href="behind.html" data-p="behind" aria-current="page">🌰 Behind the Acorn</a></div></details>
+<button class="hd-set" id="hdSet" aria-label="Cài đặt">⚙️</button>
+</div>
+</div></header>
+<div id="pbar" class="pbar" data-where="behind"></div>
+<style>
+/* ===== Hạt Dẻ design tokens (dùng chung mọi trang) ===== */
+:root{color-scheme:light;--hd-bg:#FFF9EF;--hd-paper:#FFFDF8;--hd-ink:#5C4333;--hd-nut:#D08A52;--hd-caramel:#CC8448;--hd-ol:#6C3018;--hd-line:#F1E2CC;--hd-soft:#FFF0DC;--hd-yellow:#FFF4D6;--hd-gold:#E8B04E;--hd-leaf:#8CC79A;--hd-leafd:#3E7D52;--hd-peach:#F7A38E;
+ --hd-r-s:12px;--hd-r-m:18px;--hd-r-l:26px;--hd-shadow:0 4px 0 rgba(108,48,24,.12);--hd-s1:6px;--hd-s2:12px;--hd-s3:18px;--hd-s4:28px}
+body{background-color:var(--hd-bg);background-image:radial-gradient(rgba(204,132,72,.07) 1px,transparent 1.2px);background-size:18px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:4px;background:#fff;padding:6px 12px;border-radius:99px;z-index:99}.skip:focus{left:8px}
+.sitenav{background:#fff;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;position:relative;z-index:20}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 14px}
+.sitenav .sn-brand{display:flex;align-items:center;gap:6px;font:800 22px "Baloo 2",system-ui;color:var(--hd-nut);text-decoration:none;flex:none}
+.sitenav .sn-brand img{object-fit:contain}
+.sitenav a{color:var(--hd-ink);text-decoration:none}
+.sn-main{display:flex;gap:4px;margin-left:18px}
+.sn-main a{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;padding:7px 13px;border-radius:99px;border:2px solid transparent;white-space:nowrap}
+.sn-main a i{font-style:normal}
+.sn-main a:hover{background:var(--hd-soft)}
+.sitenav a[aria-current]{border-color:var(--hd-ol)!important;background:var(--hd-soft)}
+.sn-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hd-chip{display:inline-flex;align-items:center;gap:5px;background:var(--hd-yellow);border:2px solid var(--hd-line);border-radius:99px;padding:3px 11px;font:800 16px "Baloo 2",system-ui}
+.hd-chip:hover{border-color:var(--hd-ol)}
+.hd-chip.lv{background:#EAF5EC}
+.hd-set{font-size:18px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:38px;height:38px;cursor:pointer;line-height:1}
+.hd-set:hover{border-color:var(--hd-ol)}
+.sn-more{position:relative}
+.sn-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:13.5px;padding:7px 10px;border-radius:99px;opacity:.8;white-space:nowrap}
+.sn-more summary::-webkit-details-marker{display:none}
+.sn-more summary::after{content:" ▾"}
+.sn-more summary:hover{background:var(--hd-soft)}
+.sn-menu{position:absolute;right:0;top:110%;background:#fff;border:2px solid var(--hd-ol);border-radius:16px;padding:6px;display:grid;min-width:210px;box-shadow:var(--hd-shadow);z-index:30}
+.sn-menu a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;border:2px solid transparent}
+.sn-menu a:hover{background:var(--hd-soft)}
+.pbar{position:sticky;top:0;z-index:15;background:#FFF4E2;border-bottom:2px solid var(--hd-line);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;color:var(--hd-ink)}
+.pbar .pb-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 14px}
+.pb-where{font-weight:600}
+.pb-next{margin-left:auto;color:#fff!important;background:var(--hd-nut);border:2px solid var(--hd-ol);border-radius:99px;padding:3px 14px;text-decoration:none;font-weight:600}
+.pb-next b{font-weight:800}
+.pb-next:hover{filter:brightness(1.05)}
+input,textarea,select{background-color:#fff;color:var(--hd-ink);color-scheme:light}
+input::placeholder,textarea::placeholder{color:#A8907C;opacity:1}
+/* ===== Toast phần thưởng ===== */
+.gtoast{position:fixed;inset:auto auto 22px 50%;margin:0;border:0;overflow:visible;transform:translateX(-50%) translateY(10px);background:var(--hd-ol);color:#fff;font:600 14px "Be Vietnam Pro",system-ui;border-radius:99px;padding:5px 16px 5px 6px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;pointer-events:none;max-width:92vw;display:flex;align-items:center;gap:8px}
+.gtoast img{background:#fff;border-radius:50%;object-fit:contain}
+.gtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== Nút, thẻ, modal dùng chung ===== */
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14.5px "Be Vietnam Pro",system-ui;background:#fff;color:var(--hd-ink);border:2px solid var(--hd-ol);border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.ui-btn:hover{transform:translateY(-1px);background:var(--hd-soft)}
+.ui-btn.main{background:var(--hd-nut);color:#fff}.ui-btn.main:hover{background:var(--hd-caramel)}
+.ui-btn.leaf{background:var(--hd-leaf);color:#fff}
+.ui-btn.ghost{border-color:transparent;background:none;text-decoration:underline;opacity:.8}
+.ui-btn.warn{background:#F7A38E;color:#fff}
+.ui-btn:disabled{opacity:.5;cursor:default;transform:none}
+.ui-btn:focus-visible,.sn-main a:focus-visible,.hd-chip:focus-visible,.hd-set:focus-visible{outline:3px solid var(--hd-gold);outline-offset:2px}
+.ui-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ui-card{background:#fff;border:2px solid var(--hd-line);border-radius:var(--hd-r-l);padding:var(--hd-s3)}
+.ui-modal{margin:auto;inset:0;border:2px solid var(--hd-ol);border-radius:26px;padding:22px 22px 20px;max-width:620px;width:calc(100% - 28px);color:var(--hd-ink);background:var(--hd-paper);font-family:"Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 0 rgba(108,48,24,.15);max-height:88vh;overflow:auto}
+.ui-modal.ui-sm{max-width:440px}
+.ui-modal::backdrop{background:rgba(92,67,51,.4)}
+.ui-modal h2{font:800 26px/1.15 "Baloo 2",system-ui;margin:0 0 6px}
+.ui-x{position:absolute;right:12px;top:10px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;color:var(--hd-ink)}
+.ui-cele,.ob{text-align:center}
+.ui-cele p,.ob p{margin:4px 0 0}
+.ob-art{height:190px;display:grid;place-items:center}
+.ob-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.ob-dots i{width:28px;height:6px;border-radius:9px;background:var(--hd-line)}.ob-dots i.on{background:var(--hd-nut)}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--hd-line)}
+.set-row small{opacity:.75}.set-row a{color:var(--hd-nut)}
+.set-note{font-size:13px;background:var(--hd-yellow);border-radius:12px;padding:8px 12px;margin:12px 0 0}
+.ui-switch{position:relative;width:48px;height:28px;flex:none}.ui-switch input{opacity:0;width:0;height:0}
+.ui-switch span{position:absolute;inset:0;border-radius:99px;background:var(--hd-line);border:2px solid var(--hd-ol);cursor:pointer}
+.ui-switch span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--hd-ol);transition:left .2s}
+.ui-switch input:checked+span{background:var(--hd-leaf)}.ui-switch input:checked+span::after{left:21px}
+.ui-switch input:focus-visible+span{outline:3px solid var(--hd-gold)}
+/* ===== Mascot component ===== */
+.masc{object-fit:contain;display:block;transition:opacity .16s,transform .16s}
+.masc.swap{opacity:0;transform:scale(.94)}
+.masc.float{animation:hdFloat 4s ease-in-out infinite}
+.masc.bounce{animation:hdBounce .9s ease-in-out 2}
+@keyframes hdFloat{50%{transform:translateY(-8px)}}
+@keyframes hdBounce{30%{transform:translateY(-14px) scale(1.03)}60%{transform:translateY(0)}}
+/* ===== Điều hướng đáy trên điện thoại ===== */
+@media(max-width:760px){
+ body{padding-bottom:74px}
+ .sn-main{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#fff;border-top:2px solid var(--hd-line);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(108,48,24,.05)}
+ .sn-main a{flex-direction:column;gap:0;font-size:11.5px;padding:4px 2px;border-radius:14px;justify-content:center}
+ .sn-main a i{font-size:21px;line-height:1.2}
+ .sitenav .sn-brand span,.sn-more{display:none}
+ .pb-where{display:none}.pb-next{margin-left:0;flex:1 1 100%;text-align:center;font-size:12.5px;padding:3px 10px}
+ .gtoast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+</style>
+
+
+<div class="top"><div class="in"><div>
+  <div class="eyebrow">PRODUCT THINKING</div>
+  <h1>BEHIND THE ACORN</h1>
+  <p>Hạt Dẻ bắt đầu từ câu hỏi "Nếu bạn là một AI…", rồi lớn dần thành một sản phẩm có người dùng, có vòng lặp và có giới hạn rõ ràng. Đây là chuyện phía sau.</p>
+</div><div id="heroChip"></div></div></div>
+
+<nav class="toc" aria-label="Mục lục"><div class="in">
+  <a href="#problem">01 The Problem</a><a href="#user">02 The User</a><a href="#value">03 The Value</a><a href="#loop">04 The Core Loop</a><a href="#design">05 Design Decisions</a><a href="#limits">06 AI Limits</a><a href="#metrics">07 Metrics</a><a href="#future">08 Future</a><a href="#role">09 My Role</a>
+</div></nav>
+
+<main id="main">
+
+<!-- 01 -->
+<section id="problem">
+ <div class="sh"><div class="no">01</div><div><div class="k">The Problem</div><h2>Vì sao mình nghĩ ra Hạt Dẻ?</h2></div></div>
+ <p class="lead">Một tuần của mình chia cho trường, lớp tiếng Trung, DataCamp, Coursera, đi làm và kênh content. Ý tưởng thì nhiều lắm, mà phần lớn cứ nằm im trong ghi chú điện thoại, tab trình duyệt với ảnh chụp màn hình. <b>Mình không thiếu ý tưởng. Mình thiếu ai đó giúp nối chúng lại và biến chúng thành việc thật.</b></p>
+ <div class="grid g3">
+  <div class="card"><div class="big">Rải rác</div><small>Tri thức nằm ở 5–6 nơi khác nhau. Không nơi nào nhìn thấy toàn bộ.</small></div>
+  <div class="card"><div class="big">Không nối</div><small>Hai điều học ở hai lớp khác nhau hiếm khi được đặt cạnh nhau.</small></div>
+  <div class="card"><div class="big">Không làm</div><small>Ý tưởng hay nhưng không có bước đầu tiên đủ nhỏ, nên cứ để đó.</small></div>
+ </div>
+ <div class="ps" style="margin-top:14px">📝 <b>Problem statement:</b> Người trẻ học và làm ở nhiều nơi cùng lúc cần một cách <b>gom, nối và gieo</b> những mẩu tri thức của mình, vì công cụ hiện có hoặc chỉ lưu trữ (bắt họ tự nối), hoặc chỉ trả lời khi được hỏi (không chủ động giúp ý tưởng lớn lên).</div>
+ <details><summary>Xem thêm: How might we, và vì sao bây giờ</summary><div class="body">
+  <p style="margin:0 0 6px"><b>How might we…</b></p><ul style="margin:0 0 8px;padding-left:18px">
+   <li>…giúp người dùng cất một mẩu tri thức trong vài giây, trước khi quên?</li>
+   <li>…cho người dùng thấy hai hạt tưởng không liên quan lại có thể nối với nhau?</li>
+   <li>…biến một ý tưởng thành một bước đầu tiên đủ nhỏ để bắt tay làm ngay?</li></ul>
+  <p style="margin:0"><b>Vì sao bây giờ:</b> người Việt, nhất là Gen Z, đã quen dùng AI hằng ngày, nhưng chủ yếu theo kiểu hỏi – đáp. Khoảng trống nằm ở một AI <b>đồng hành dài hạn</b> với tri thức cá nhân.</p>
+ </div></details>
+</section>
+
+<!-- 02 -->
+<section id="user">
+ <div class="sh"><div class="no">02</div><div><div class="k">The User</div><h2>Mình đang thiết kế cho ai?</h2></div></div>
+ <div class="card persona"><div class="av">🧑‍🎓</div><div>
+  <h3 style="font-size:24px">"Linh", Gen Z làm nhiều việc cùng lúc</h3>
+  <dl class="kv"><dt>Ai</dt><dd>21–23 tuổi, sinh viên năm cuối kiêm thực tập, freelance, làm content. Sống ở thành phố lớn.</dd>
+   <dt>Học ở</dt><dd>Trường, lớp ngoại ngữ, khoá online (DataCamp, Coursera)</dd>
+   <dt>Muốn</dt><dd>Biến những gì đã học thành dự án, portfolio, cơ hội việc làm</dd>
+   <dt>Đau</dt><dd>Ý tưởng nhiều nhưng rời rạc. Ghi lại rồi không bao giờ đọc lại.</dd>
+   <dt>Với AI</dt><dd>Dùng hằng ngày nhưng phải tự mở, tự hỏi. AI không nhớ, không nối hộ.</dd></dl>
+  <p style="margin:10px 0 0;font-style:italic">"Mình biết là mình biết cái này… nhưng để ở đâu rồi nhỉ?"</p>
+ </div></div>
+ <details><summary>Xem thêm: User journey một ngày của Linh</summary><div class="body"><table>
+  <tr><th>Lúc</th><th>Chuyện gì xảy ra</th><th>Cảm xúc</th><th>Cơ hội cho Hạt Dẻ</th></tr>
+  <tr><td>Sáng</td><td>Học một khái niệm hay trên lớp, ghi vội vào điện thoại</td><td>💡 Hứng thú</td><td>Gom: cất kèm nguồn trong 1 chạm</td></tr>
+  <tr><td>Chiều</td><td>Làm bài DataCamp, thấy giống điều học buổi sáng nhưng không nhớ ra</td><td>😐 Mơ hồ</td><td>Nối: "Cái này giống hạt sáng nay nè"</td></tr>
+  <tr><td>Tối</td><td>Lướt TikTok, nảy ra ý tưởng video</td><td>✨ Phấn khích</td><td>Gieo: gợi ý bước đầu 10 phút</td></tr>
+  <tr><td>Khuya</td><td>Mở ghi chú, thấy 30 ý tưởng chưa làm</td><td>😩 Ngợp</td><td>Đồng hành: chọn 1 hạt để tưới tuần này</td></tr>
+ </table>
+ <p class="src" style="margin-top:8px">⚠ Proto-persona: dựng từ trải nghiệm của chính mình, chưa phỏng vấn người dùng. Bước tiếp theo là phỏng vấn 5–8 bạn có lịch tương tự để kiểm chứng.</p></div></details>
+</section>
+
+<!-- 03 -->
+<section id="value">
+ <div class="sh"><div class="no">03</div><div><div class="k">The Product Value</div><h2>Hạt Dẻ mang lại giá trị gì?</h2></div></div>
+ <p class="lead"><b>An AI that grows possibilities.</b> Không phải trả lời nhanh hơn, mà giúp những gì bạn đã có <b>lớn lên</b> thành điều mới.</p>
+ <div class="grid g3">
+  <div class="card val"><div class="ic">🌰</div><h3>Không mất hạt nào</h3><p>Mọi mẩu tri thức đều được cất kèm nguồn, ngày và ngữ cảnh.</p><div class="vs">Khác app ghi chú: Hạt Dẻ nhắc lại đúng lúc, không để hạt nằm im.</div></div>
+  <div class="card val"><div class="ic">🔗</div><h3>Thấy được mối nối</h3><p>Hạt Dẻ chỉ ra hai điều bạn học ở hai nơi khác nhau có thể đi cùng nhau.</p><div class="vs">Khác second brain như Notion, Obsidian: không bắt bạn tự nối.</div></div>
+  <div class="card val"><div class="ic">👣</div><h3>Bắt đầu được ngay</h3><p>Mỗi ý tưởng có một bước đầu đủ nhỏ, và bạn là người chọn hướng.</p><div class="vs">Khác chatbot: không làm thay, không quyết thay.</div></div>
+ </div>
+ <details><summary>Xem thêm: Vision, North Star và KPI</summary><div class="body">
+  <p style="margin:0 0 6px"><b>Vision:</b> Mỗi người đều trồng được khu vườn ý tưởng của riêng mình.</p>
+  <p style="margin:0 0 6px"><b>North Star Metric:</b> Số <b>hạt nảy mầm</b> mỗi người mỗi tuần, tức là những ý tưởng đã có ít nhất một bước làm thật.</p>
+  <table><tr><th>Chỉ số</th><th>Đo điều gì</th></tr>
+   <tr><td>% mối nối AI gợi ý được giữ lại</td><td>Hạt Dẻ nối có đúng và có ích không</td></tr>
+   <tr><td>Số ngày từ lúc cất hạt tới bước đầu tiên</td><td>Hạt Dẻ có giúp bắt tay vào làm nhanh hơn không</td></tr>
+   <tr><td>Tỉ lệ quay lại D7 / D30</td><td>Người dùng có muốn quay lại khu vườn không</td></tr>
+   <tr><td>% gợi ý bị sửa hoặc bỏ <i>(guardrail)</i></td><td>Tăng là dấu hiệu AI đang đoán sai, mất niềm tin</td></tr></table>
+  <p class="src">Các con số mục tiêu sẽ đặt sau giai đoạn thử nghiệm MVP, hiện chưa có dữ liệu thật.</p>
+ </div></details>
+</section>
+
+<!-- 04 -->
+<section id="loop">
+ <div class="sh"><div class="no">04</div><div><div class="k">The Core Loop</div><h2>Người dùng tương tác thế nào?</h2></div></div>
+ <div class="loopwrap">
+  <div class="card" id="loopArt"></div>
+  <div class="card">
+   <div class="lp"><span class="n">1</span><div><b>Explore · Khám phá</b><p>Dạo quanh Làng Hạt, bấm vào từng ngôi nhà, nhận nhiệm vụ, tìm hạt dẻ ẩn.</p></div></div>
+   <div class="lp"><span class="n">2</span><div><b>Discover · Mở kiến thức</b><p>Mở ngăn kệ ở Thư viện, hỏi Hạt Dẻ, nối hai thứ chẳng liên quan ở Quảng trường.</p></div></div>
+   <div class="lp"><span class="n">3</span><div><b>Create · Tạo ra</b><p>Ghép kiến thức hoặc mang ý tưởng của mình vào Xưởng, ra một dự án nhỏ có bước đầu.</p></div></div>
+   <div class="lp"><span class="n">4</span><div><b>Collect · Cất lại</b><p>Mọi thứ vào Sổ tri thức, sửa hoặc xoá được. Hạt dẻ cộng dồn thành cấp độ.</p></div></div>
+   <div class="lp"><span class="n">5</span><div><b>Grow · Chăm cho lớn</b><p>Gieo ý tưởng vào Khu vườn, đặt các bước. Mỗi bước làm xong, cây lớn thêm, xong hết thì nở hoa.</p></div></div>
+   <div class="lp"><span class="n">6</span><div><b>Return · Quay lại</b><p>Quay lại vì cây đang chờ bước tiếp theo, không phải vì sợ mất streak.</p></div></div>
+  </div>
+ </div>
+ <div class="note">🐿 Trong sản phẩm thật, vòng này ứng với <b>Gom → Nghĩ → Nối → Gieo</b>: cất tri thức, Hạt Dẻ hỏi lại cho rõ vấn đề, gợi ý mối nối, rồi người dùng chọn một bước để làm. Bạn có thể thử ở <a href="mission.html">Trò chuyện với Hạt Dẻ</a>.</div>
+</section>
+
+<!-- 05 -->
+<section id="design">
+ <div class="sh"><div class="no">05</div><div><div class="k">The Design Decisions</div><h2>Vì sao mình chọn những mechanics này?</h2></div></div>
+ <div class="dd">
+  <div class="card dec"><div class="m">🌰 Acorn<small>Reward</small></div><div><p>Hạt dẻ chỉ đến từ <b>khám phá, học và tạo</b>. Mỗi thưởng nhận một lần, có giới hạn để không "cày".</p><div class="alt">Bỏ thưởng đăng nhập, vì đó là thưởng cho việc mở app, không phải việc học.</div></div></div>
+  <div class="card dec"><div class="m">🌱 Idea Garden<small>Long-term motivation</small></div><div><p>Cây lớn theo <b>bước làm xong thật</b>, không theo số lần bấm. <b>Cây không bao giờ héo.</b></p><div class="alt">Bản trước lớn theo số thẻ trong Sổ, tức là thưởng việc "nhặt" chứ chưa phải "làm".</div></div></div>
+  <div class="card dec"><div class="m">🔓 Unlock + ⭐ Level<small>Progression</small></div><div><p>3 mốc mở khoá (10, 25, 50 hạt), mốc đầu mở ngay sau phần làm quen. Xưởng cần thêm 2 kiến thức: <b>muốn sáng tạo thì phải biết trước</b>.</p></div></div>
+  <div class="card dec"><div class="m">🧭 Thanh tiến trình<small>UX</small></div><div><p>Trang nào cũng trả lời: <b>đang ở đâu, làm gì tiếp, đã tiến bộ thế nào</b>. Trên điện thoại, điều hướng nằm ở đáy cho dễ bấm.</p></div></div>
+  <div class="card dec"><div class="m">👋 Onboarding<small>Activation</small></div><div><p>4 bước ngắn bằng pose của Hạt Dẻ, bỏ qua được.</p></div></div>
+  <div class="card dec"><div class="m">🎯 Daily Mission<small>Light engagement</small></div><div><p>3 gợi ý nhỏ mỗi ngày. <b>Không làm cũng không bị phạt</b>, không có streak.</p></div></div>
+  <div class="card dec"><div class="m">💬 Trò chuyện<small>Trust</small></div><div><p>Trả lời theo 5 bước, tách rõ <b>bạn đã nói</b>, <b>mình đoán</b>, <b>chưa biết</b>, rồi để người dùng quyết.</p><div class="alt">Chưa có AI thật nên luôn gắn nhãn "demo". Phần "não" tách riêng để sau nối API.</div></div></div>
+ </div>
+ <details><summary>Xem thêm: MVP scope và roadmap</summary><div class="body"><table>
+  <tr><th>Giai đoạn</th><th>Mục tiêu</th><th>Tính năng</th></tr>
+  <tr><td><b>MVP</b></td><td>Chứng minh "gom nhanh, nối đúng"</td><td>Cất nhanh, AI gắn nhãn và gợi ý mối nối, Sổ tri thức</td></tr>
+  <tr><td><b>Next</b></td><td>Người dùng quay lại vì thích</td><td>Khu vườn, nhiệm vụ hằng ngày, Xưởng sáng tạo</td></tr>
+  <tr><td><b>Later</b></td><td>Từ cá nhân thành cộng đồng</td><td>Quảng trường, làng chung cho nhóm học</td></tr>
+ </table><p class="src">Nguyên tắc: chỉ sang giai đoạn sau khi giai đoạn trước đạt KPI. Không làm tính năng vui trước khi tính năng cốt lõi chạy tốt.</p></div></details>
+ <details><summary>Xem thêm: Dữ liệu và quyền riêng tư</summary><div class="body">
+  <ul style="margin:0;padding-left:18px">
+   <li><b>Thu tối thiểu:</b> chỉ nội dung người dùng tự cất, cùng hành vi với gợi ý (giữ, sửa, bỏ). Không đọc danh bạ, vị trí hay toàn bộ tin nhắn.</li>
+   <li><b>Tách dữ liệu:</b> nội dung hạt được mã hoá và tách khỏi kho phân tích. Phân tích chỉ dùng dữ liệu ẩn danh.</li>
+   <li><b>Không huấn luyện AI mặc định:</b> chỉ dùng khi người dùng tự bật, tắt được bất cứ lúc nào.</li>
+   <li><b>Làm đúng luật:</b> theo Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực 01/01/2026). Ô đồng ý không bao giờ được tích sẵn.</li>
+  </ul></div></details>
+</section>
+
+<!-- 06 -->
+<section id="limits">
+ <div class="sh"><div class="no">06</div><div><div class="k">AI Limitations</div><h2>Hạt Dẻ có thể sai ở đâu?</h2></div></div>
+ <div class="card"><ul class="mylist">
+  <li><b>Hiểu sai bối cảnh:</b> cùng một câu có thể mang nghĩa khác tuỳ hoàn cảnh. Vì vậy Hạt Dẻ luôn ghi rõ phần "mình đoán".</li>
+  <li><b>Thông tin không chính xác:</b> Hạt Dẻ không tự kiểm chứng được nguồn. Thẻ nào cũng kèm nguồn để người dùng tự kiểm tra lại.</li>
+  <li><b>Thấy mẫu, không có trải nghiệm:</b> AI nhận ra quy luật nhưng chưa từng sống trải nghiệm của bạn.</li>
+  <li><b>Quyết định quan trọng cần con người:</b> sức khoẻ, tiền bạc, học tập, sự nghiệp. Hạt Dẻ đưa lựa chọn, không quyết thay.</li>
+ </ul><div class="links"><a href="limits.html">🤔 Xem trang Hạt Dẻ chưa giỏi và thử bắt lỗi</a></div></div>
+</section>
+
+<!-- 07 -->
+<section id="metrics">
+ <div class="sh"><div class="no">07</div><div><div class="k">Proposed Metrics</div><h2>Mình sẽ đo gì để biết sản phẩm có ích?</h2></div></div>
+ <div class="card"><p style="margin:0 0 8px"><span class="tag ai">ĐỀ XUẤT</span> Đây là các chỉ số mình <b>đề xuất</b> đo khi có người dùng thật. Bản demo chưa có dữ liệu analytics, nên mình không đưa con số nào.</p>
+ <table>
+  <tr><th>Chỉ số</th><th>Đo điều gì</th><th>Lấy từ đâu trong sản phẩm</th></tr>
+  <tr><td><b>Onboarding completion rate</b></td><td>Người mới có đi hết 4 bước làm quen không</td><td>Bấm "Đi khám phá thôi" / mở onboarding</td></tr>
+  <tr><td><b>First mission completion</b></td><td>Người mới có làm xong nhiệm vụ đầu tiên không</td><td>Nhiệm vụ Thư viện xong trong phiên đầu</td></tr>
+  <tr><td><b>Mission completion rate</b></td><td>Nhiệm vụ địa điểm có vừa sức không</td><td>Số nhiệm vụ xong / số nhiệm vụ đã mở</td></tr>
+  <tr><td><b>AI task completion rate</b></td><td>Trò chuyện có dẫn tới hành động không</td><td>Câu trả lời được lưu hoặc gieo thành ý tưởng</td></tr>
+  <tr><td><b>Knowledge Journal save rate</b></td><td>Gợi ý có đủ hay để giữ lại không</td><td>Số lần lưu / số câu trả lời</td></tr>
+  <tr><td><b>Idea creation rate</b></td><td>Người dùng có gieo ý tưởng của riêng mình không</td><td>Số ý tưởng mới mỗi người mỗi tuần</td></tr>
+  <tr><td><b>D7 retention</b></td><td>Người dùng có muốn quay lại vườn không</td><td>Quay lại trong 7 ngày</td></tr>
+  <tr><td><b>⭐ Meaningful Ideas Created</b></td><td><b>North Star:</b> số ý tưởng có ít nhất 1 bước làm thật</td><td>Ý tưởng đạt giai đoạn Nảy mầm trở lên</td></tr>
+ </table>
+ <p class="src">Guardrail: tỉ lệ gợi ý bị sửa hoặc bỏ. Nếu tăng, có thể AI đang đoán sai và người dùng mất niềm tin.</p></div>
+</section>
+
+<!-- 08 -->
+<section id="future">
+ <div class="sh"><div class="no">08</div><div><div class="k">Future Opportunities</div><h2>Nếu làm tiếp, mình sẽ làm gì?</h2></div></div>
+ <div class="card"><ul class="mylist">
+  <li><b>Nối AI thật:</b> qua một hàm máy chủ giữ API key, kèm phần dự phòng về chế độ demo khi AI quá tải.</li>
+  <li><b>Phỏng vấn 5–8 người dùng</b> có lịch giống persona, để kiểm chứng vấn đề trước khi làm thêm tính năng.</li>
+  <li><b>Cất nhanh từ bên ngoài:</b> chia sẻ một đường link hay ảnh chụp màn hình vào Sổ chỉ bằng 1 chạm.</li>
+  <li><b>Làng chung cho nhóm học:</b> Quảng trường thành nơi cả nhóm cùng gieo và chăm ý tưởng.</li>
+  <li><b>Nhắc nhẹ khi cây chờ lâu:</b> tuỳ chọn, người dùng tự bật, không gửi thông báo dồn dập.</li>
+  <li><b>Đồng bộ nhiều thiết bị:</b> hiện dữ liệu chỉ nằm trong trình duyệt, nên cần tài khoản khi có người dùng thật.</li>
+ </ul></div>
+</section>
+
+<!-- 09 -->
+<section id="role">
+ <div class="sh"><div class="no">09</div><div><div class="k">My Role</div><h2>Mình đã làm những gì?</h2></div></div>
+ <p class="lead">Hạt Dẻ là ý tưởng của mình từ đầu tới cuối. Mình có dùng công cụ AI trong lúc làm, nhưng giống như dùng Figma hay Canva thôi: để làm nhanh hơn, còn nghĩ gì, chọn gì, bỏ gì thì vẫn là mình.</p>
+ <div class="grid g2">
+  <div class="card">
+   <h3 style="font-size:21px;margin-bottom:6px">🧠 Phần mình tự nghĩ và quyết</h3>
+   <ul class="mylist">
+    <li><b>Ý tưởng Hạt Dẻ</b>, câu "An AI that grows possibilities", và triết lý không làm thay con người.</li>
+    <li><b>Nhân vật:</b> 5 năng lực, 5 nét tính cách, chọn hình tượng chú sóc và phong cách vẽ cozy.</li>
+    <li><b>Thế giới:</b> 5 địa điểm trong Làng Hạt và mỗi nơi ứng với năng lực nào.</li>
+    <li><b>Game:</b> core loop Explore → Collect → Unlock → Create, chọn 5 cơ chế, giữ cái nào, bỏ cái nào.</li>
+    <li><b>Give Hạt Dẻ a Mission:</b> ý tưởng tính năng và cách Hạt Dẻ trả lời qua 4 bước.</li>
+    <li><b>Responsible AI:</b> quyết định nói thẳng những gì Hạt Dẻ chưa làm được, và gắn nhãn bản mô phỏng thay vì làm như có AI thật.</li>
+    <li><b>Chơi thử và sửa:</b> mình tự chơi từng bản, thấy chỗ nào chưa ổn thì sửa. Ví dụ nét vẽ đầu nhìn hơi nặng, nên mình đổi sang tông nhẹ hơn.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3 style="font-size:21px;margin-bottom:6px">🛠 Chỗ mình dùng công cụ cho nhanh</h3>
+   <ul class="mylist">
+    <li><b>Hình ảnh:</b> mascot và ngôi làng được tạo bằng công cụ tạo ảnh AI từ mô tả của mình. Mình chọn bản ưng ý rồi tách ra từng pose.</li>
+    <li><b>Code:</b> mình không phải dân lập trình, nên nhờ Claude viết code web theo ý mình, rồi mình test và yêu cầu sửa tới khi đúng.</li>
+    <li><b>Tài liệu sản phẩm:</b> mình đặt khung (persona, PRD, KPI…) và ý chính, Claude viết nháp, mình đọc lại, cắt bớt và sửa cho đúng giọng mình.</li>
+    <li><b>Số liệu thị trường:</b> tìm nhanh các khảo sát công khai, mình chọn số nào đưa vào.</li>
+   </ul>
+   <div class="note" style="margin-top:10px">Mình nghĩ biết giao việc gì cho AI, việc gì giữ lại cho mình, cũng là một kỹ năng của Product Owner. Hạt Dẻ cũng được thiết kế đúng theo tinh thần đó.</div>
+  </div>
+ </div>
+ <div class="note">🌱 <b>Điều mình học được:</b> làm sản phẩm thì phần khó nhất không phải là làm ra, mà là chọn. Chọn vấn đề nào đáng giải, chọn bỏ những tính năng nghe thì hay mà không cần, và chọn nói thật khi sản phẩm <i>chưa</i> làm được điều gì đó.</div>
+ <div class="links"><a href="index.html">🐿 Gặp Hạt Dẻ</a><a href="world.html">🗺 Làng Hạt</a><a href="mission.html">🎯 Give Hạt Dẻ a Mission</a><a href="limits.html">🤔 Hạt Dẻ chưa giỏi</a><a href="character.html">🎨 Hồ sơ Hạt Dẻ</a></div>
+</section>
+</main>
+<footer>Hạt Dẻ · Đinh Linh Nhi · Game Product Owner Fresher 2027</footer>
+<script src="progress.js"></script>
+<script src="ai.js"></script>
+<script>
+/* Hạt Dẻ: các pose (ảnh) – chip(o) giữ API cũ, trả về <svg> chứa ảnh pose phù hợp */
+function poseOf(o){
+  if(o.pose)return o.pose;
+  const e=o.extra;
+  if(e==='question')return 'hum';
+  if(e==='sweat'&&o.eyes==='closed')return 'xin_loi';
+  if(e==='sweat')return 'a';
+  if(o.stuffed)return 'ngon_qua';
+  if(o.arms==='chin')return 'nghi';
+  if(e==='connect')return 'o';
+  if(e==='sprout')return 'gieo_mam';
+  if(e==='glass')return 'kham_pha';
+  if(e==='waves')return 'hmm';
+  if(e==='confetti')return 'yeah';
+  if(e==='heart')return 'yeu_ban';
+  if(o.eyes==='wink')return 'peek';
+  if(o.arms==='fists')return 'co_len';
+  if(o.arms==='wave')return 'hi';
+  if(o.arms==='acorn')return 'cam_on';
+  if(e==='sparkle')return 'tuyet_voi';
+  if(o.eyes==='happy')return 'tu_hao';
+  return 'cam_on';
+}
+const POSE_ALT={tuyet_voi:'Hạt Dẻ reo “Tuyệt vời!”',cam_on:'Hạt Dẻ ôm hạt dẻ cảm ơn',hum:'Hạt Dẻ ngó lên tò mò',di_thoi:'Hạt Dẻ chạy đi',co_nhe:'Hạt Dẻ cầm cờ',ok:'Hạt Dẻ ra dấu OK',xin_loi:'Hạt Dẻ cúi đầu xin lỗi',de_thuong:'Hạt Dẻ thích thú',o:'Hạt Dẻ ngạc nhiên “Ô!”',a:'Hạt Dẻ bối rối, không chắc',co_len:'Hạt Dẻ cổ vũ',ngu:'Hạt Dẻ ngủ',hmph:'Hạt Dẻ dỗi',huhu:'Hạt Dẻ khóc',thich_qua:'Hạt Dẻ thích quá',nghi:'Hạt Dẻ suy nghĩ bên laptop',kham_pha:'Hạt Dẻ đội mũ cầm bản đồ',peek:'Hạt Dẻ nấp sau cột',yeah:'Hạt Dẻ ăn mừng',yeu_ban:'Hạt Dẻ ôm trái tim',gieo_mam:'Hạt Dẻ trồng mầm cây',ngon_qua:'Hạt Dẻ ăn hạt',hmm:'Hạt Dẻ đang ngẫm',tu_hao:'Hạt Dẻ tự hào',hi:'Hạt Dẻ chào từ bụi cây'};
+function chip(o={}){
+  const p=poseOf(o);
+  return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.label||POSE_ALT[p]||'Hạt Dẻ'}"><image href="img/${p}.webp" x="0" y="0" width="240" height="240" preserveAspectRatio="xMidYMid meet"/></svg>`;
+}
+
+</script>
+<script>
+document.getElementById('heroChip').innerHTML=mascot('proud',170,'float');
+const OL='#5C4333';
+(function(){
+  const st=[['Explore','Khám phá'],['Discover','Mở kiến thức'],['Create','Tạo ra'],['Collect','Cất lại'],['Grow','Chăm cho lớn'],['Return','Quay lại']];
+  const cx=210,cy=150,R=118,col=['#FFF0DC','#FFFBEA','#FDECEC','#F1F8F2','#EAF5EC','#F3EEFA'];
+  let s=`<svg viewBox="0 0 420 300" style="width:100%;height:auto;display:block" role="img" aria-label="Core loop: Explore, Discover, Create, Collect, Grow, Return">`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${OL}" stroke-width="2.4" stroke-dasharray="5 7"/><g transform="translate(${cx} ${cy})"><circle r="40" fill="#E6F2EA" stroke="${OL}" stroke-width="2.4"/><text y="-2" text-anchor="middle" font-size="22">🌱</text><text y="18" text-anchor="middle" font-family="Baloo 2, system-ui, sans-serif" font-weight="800" font-size="12" fill="${OL}">Ý tưởng</text></g>`;
+  st.forEach(([a,b],i)=>{const g=-Math.PI/2+i*Math.PI/3,x=cx+R*Math.cos(g),y=cy+R*Math.sin(g)*.95;s+=`<g transform="translate(${x-54} ${y-22})"><rect width="108" height="44" rx="15" fill="${col[i]}" stroke="${OL}" stroke-width="2.4"/><text x="54" y="20" text-anchor="middle" font-family="Baloo 2, system-ui, sans-serif" font-weight="800" font-size="15" fill="${OL}">${i+1}. ${a}</text><text x="54" y="35" text-anchor="middle" font-size="10" fill="${OL}">${b}</text></g>`});
+  document.getElementById('loopArt').innerHTML=s+'</svg>';
+})();
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+</script>
+</body></html>
