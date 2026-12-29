@@ -27,14 +27,14 @@ function drawPlaces(){
   $('#garden').innerHTML=isOpen(P[1])?gardenDeco(gardenLevel()):'';
   let s='';
   P.forEach(p=>{
-    const open=isOpen(p), lw=p.vi.length*11+50;
+    const open=isOpen(p), nm=(typeof HD_LANG!=='undefined'&&HD_LANG==='en')?p.en:p.vi, lw=Math.round(nm.length*10.6+58);
     s+=`<g class="place ${open?'':'locked'} ${cur===p.id?'on':''}" id="pl-${p.id}" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}. ${p.vi}${open?'':' (đang khoá, cần '+needText(p)+')'}">
       <ellipse class="hit" cx="${p.x}" cy="${p.y}" rx="${p.rx}" ry="${p.ry}"/>
       <ellipse class="ring" cx="${p.x}" cy="${p.y}" rx="${p.rx}" ry="${p.ry}" fill="#FFE49A" fill-opacity=".22" stroke="#F7A38E" stroke-width="5" stroke-dasharray="14 10"/>
       ${open?'':`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.rx*.92}" ry="${p.ry*.92}" fill="#FFF9EF" fill-opacity=".72"/><g class="lockb" transform="translate(${p.x} ${p.y})"><rect x="${-(needText(p).length*5+34)}" y="-20" width="${needText(p).length*10+68}" height="40" rx="20"/><text x="0" y="6" text-anchor="middle" style="font-size:17px">🔒 ${needText(p)}</text></g>`}
       <g class="lbl" transform="translate(${p.lx} ${p.ly})"><rect x="${-lw/2}" y="-19" width="${lw}" height="38" rx="19"/>
         <circle cx="${-lw/2+20}" cy="0" r="13" fill="${G.visited.includes(p.id)?'#8CC79A':'#D08A52'}"/><text class="num" x="${-lw/2+20}" y="5" text-anchor="middle">${G.visited.includes(p.id)?'✓':p.n}</text>
-        <text x="${-lw/2+40}" y="7">${p.vi}</text></g></g>`;
+        <text x="${-lw/2+40}" y="7" data-noi18n>${nm}</text></g></g>`;
   });
   $('#places').innerHTML=s;
   $('#hidden').innerHTML=HIDDEN.map((h,i)=>G.found.includes(i)?'':`<g class="hidden-acorn" data-h="${i}" tabindex="0" role="button" aria-label="Hạt dẻ ẩn" transform="translate(${h[0]} ${h[1]})"><circle class="gl" r="22" fill="#FFE49A"/>${acornIcon(.6)}</g>`).join('');

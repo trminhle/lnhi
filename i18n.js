@@ -20,6 +20,7 @@ const I18N=(()=>{
       if(nums.length&&EN[k]!==undefined){let i=0;out=EN[k].replace(/\{#(\d*)\}/g,(m,d)=>d!==''?nums[+d]:nums[i++])}
       else for(const [re,rep] of RX){if(re.test(t)){out=t.replace(re,rep);break}}}
     if(out===null)return s;
+    out=out.replace(/(^|[^\d\/])1 (items|ideas|pairs|plants|steps|sentences|days|times|missions|achievements|seeds|weeks|minutes|mini projects|questions|videos|words|scripts|levels|places)\b/g,(m,p,w)=>p+'1 '+w.replace(/s$/,'')).replace(/(^|[^\d\/])1 people\b/g,'$11 person');
     return s.replace(t,out);
   }
   const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
