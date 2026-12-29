@@ -59,6 +59,8 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:20px}
 <a class="hd-chip" href="collection.html#wallet" title="Ví hạt dẻ"><span aria-hidden="true">🌰</span><b id="hdAc">0</b><span class="sr"> hạt dẻ</span></a>
 <a class="hd-chip lv" href="collection.html#missions" title="Cấp độ"><span aria-hidden="true">⭐</span><b id="hdLv">Cấp 1</b></a>
 <details class="sn-more"><summary aria-label="Về Hạt Dẻ">Về Hạt Dẻ</summary><div class="sn-menu"><a href="limits.html" data-p="limits">🤔 Hạt Dẻ chưa giỏi</a><a href="character.html" data-p="character" aria-current="page">🎨 Hồ sơ nhân vật</a><a href="behind.html" data-p="behind">🌰 Behind the Acorn</a></div></details>
+<button class="hd-lang" id="hdLang" aria-label="Đổi ngôn ngữ / Switch language" data-noi18n><b>VI</b><span>EN</span></button>
+<button class="hd-set" id="hdSnd" aria-label="Tắt âm thanh">🔊</button>
 <button class="hd-set" id="hdSet" aria-label="Cài đặt">⚙️</button>
 </div>
 </div></header>
@@ -81,11 +83,14 @@ body{background-color:var(--hd-bg);background-image:radial-gradient(rgba(204,132
 .sn-main a:hover{background:var(--hd-soft)}
 .sitenav a[aria-current]{border-color:var(--hd-ol)!important;background:var(--hd-soft)}
 .sn-right{margin-left:auto;display:flex;align-items:center;gap:6px}
-.hd-chip{display:inline-flex;align-items:center;gap:5px;background:var(--hd-yellow);border:2px solid var(--hd-line);border-radius:99px;padding:3px 11px;font:800 16px "Baloo 2",system-ui}
+.hd-chip{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;background:var(--hd-yellow);border:2px solid var(--hd-line);border-radius:99px;padding:3px 11px;font:800 16px "Baloo 2",system-ui}
 .hd-chip:hover{border-color:var(--hd-ol)}
 .hd-chip.lv{background:#EAF5EC}
 .hd-set{font-size:18px;background:#fff;border:2px solid var(--hd-line);border-radius:50%;width:38px;height:38px;cursor:pointer;line-height:1}
 .hd-set:hover{border-color:var(--hd-ol)}
+.hd-lang{display:flex;gap:2px;background:#fff;border:2px solid var(--hd-line);border-radius:99px;padding:3px;cursor:pointer;font:800 12.5px "Be Vietnam Pro",system-ui,sans-serif;color:var(--hd-ink)}
+.hd-lang>*{padding:3px 7px;border-radius:99px}.hd-lang b{background:var(--hd-nut);color:#fff}.hd-lang span{opacity:.6}.hd-lang:hover{border-color:var(--hd-ol)}
+.seg{display:flex;gap:4px}.seg .ui-btn{padding:5px 12px}
 .sn-more{position:relative}
 .sn-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:13.5px;padding:7px 10px;border-radius:99px;opacity:.8;white-space:nowrap}
 .sn-more summary::-webkit-details-marker{display:none}
@@ -102,6 +107,7 @@ body{background-color:var(--hd-bg);background-image:radial-gradient(rgba(204,132
 .pb-next:hover{filter:brightness(1.05)}
 input,textarea,select{background-color:#fff;color:var(--hd-ink);color-scheme:light}
 input::placeholder,textarea::placeholder{color:#A8907C;opacity:1}
+html[lang=en] .role-en{display:none}
 /* ===== Toast phần thưởng ===== */
 .gtoast{position:fixed;inset:auto auto 22px 50%;margin:0;border:0;overflow:visible;transform:translateX(-50%) translateY(10px);background:var(--hd-ol);color:#fff;font:600 14px "Be Vietnam Pro",system-ui;border-radius:99px;padding:5px 16px 5px 6px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;pointer-events:none;max-width:92vw;display:flex;align-items:center;gap:8px}
 .gtoast img{background:#fff;border-radius:50%;object-fit:contain}
@@ -149,6 +155,7 @@ input::placeholder,textarea::placeholder{color:#A8907C;opacity:1}
  .sn-main a{flex-direction:column;gap:0;font-size:11.5px;padding:4px 2px;border-radius:14px;justify-content:center}
  .sn-main a i{font-size:21px;line-height:1.2}
  .sitenav .sn-brand span,.sn-more{display:none}
+ .sn-right{gap:4px}.hd-chip{padding:2px 8px;font-size:15px}.hd-set{width:34px;height:34px;font-size:16px}.hd-lang{font-size:11.5px}.hd-lang>*{padding:3px 5px}
  .pb-where{display:none}.pb-next{margin-left:0;flex:1 1 100%;text-align:center;font-size:12.5px;padding:3px 10px}
  .gtoast{bottom:84px}
 }
@@ -255,6 +262,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 </main>
 <footer>Hạt Dẻ · Đinh Linh Nhi</footer>
 
+<script src="en.js"></script>
+<script src="i18n.js"></script>
 <script src="progress.js"></script>
 <script src="ai.js"></script>
 <script>
@@ -331,4 +340,5 @@ const EX=[
 ];
 document.getElementById('expr').innerHTML=EX.map(e=>`<div class="card expr"><img src="img/${e[0]}_cap.webp" alt="${e[1]}" style="width:100%;max-width:170px;height:150px;object-fit:contain;display:block;margin:0 auto"><span class="t">${e[2]}</span><p>${e[3]}</p></div>`).join('');
 </script>
+<script>I18N.start()</script>
 </body></html>

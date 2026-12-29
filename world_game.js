@@ -100,7 +100,7 @@ function show(id){
   if(!G.visited.includes(id)){G.visited.push(id);earn(1,'Khám phá '+p.vi,'v-'+id);tick('visit3')}
   drawPlaces(); walkTo(p);
   $('#panel').innerHTML=`${stepsNav()}<div class="k">${p.n} · ${p.en}</div><h2>${p.vi}</h2>
-   <div class="role">${mascot(p.pose,64)}<span>Hạt Dẻ ở đây là <b>${p.role}</b><br><span style="font-weight:400">${p.roleEn}</span></span></div>
+   <div class="role">${mascot(p.pose,64)}<span>Hạt Dẻ ở đây là <b>${p.role}</b><br><span class="role-en" style="font-weight:400">${p.roleEn}</span></span></div>
    <p>${p.desc}</p><div class="say">${p.say}</div>${missionCard(p)}
    <div class="try"><h3>✨ ${p.tryT}</h3><div id="tryBox"></div></div>`;
   TRY[id]($('#tryBox'));

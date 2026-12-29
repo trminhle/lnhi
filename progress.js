@@ -162,7 +162,7 @@ function checkAch(){ACH.forEach(a=>{if(!G.ach.includes(a.id)&&a.ok()){G.ach.push
 /* ================= KINH TẾ HẠT DẺ ================= */
 let toastT;const toastQ=[];let toastBusy=false;
 function ensureToast(){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='gtoast';t.setAttribute('popover','manual');t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}return t}
-function toast(msg,pose){toastQ.push([msg,pose]);if(!toastBusy)nextToast()}
+function toast(msg,pose){if(pose==='apologizing')SFX.play('oops');toastQ.push([msg,pose]);if(!toastBusy)nextToast()}
 function nextToast(){const m=toastQ.shift();if(!m){toastBusy=false;return}toastBusy=true;const t=ensureToast();
   t.innerHTML=(m[1]?`<img src="img/${POSE[m[1]]||m[1]}.webp" alt="" width="34" height="34">`:'')+`<span>${esc(m[0])}</span>`;try{t.hidePopover();t.showPopover()}catch(e){}t.classList.add('on');clearTimeout(toastT);
   toastT=setTimeout(()=>{t.classList.remove('on');setTimeout(nextToast,260)},1900)}
@@ -172,8 +172,8 @@ function earn(n,why,key,group,cap){
   if(group){G.rw['#'+group]=G.rw['#'+group]||0;if(cap&&G.rw['#'+group]>=cap)return false;G.rw['#'+group]++}
   if(key)G.rw[key]=1;
   const beforeOpen=P.filter(isOpen).map(p=>p.id), beforeL=level();
-  G.ac+=n;G.earned+=n;G.log.unshift({t:Date.now(),n,why});G.log=G.log.slice(0,60);save();toast(`+${n} 🌰 ${why}`,'acorn');
-  P.filter(p=>isOpen(p)&&!beforeOpen.includes(p.id)).forEach(p=>toast(`🔓 Đã mở khoá ${p.vi}!`,'celebrating'));
+  SFX.play('coin');G.ac+=n;G.earned+=n;G.log.unshift({t:Date.now(),n,why});G.log=G.log.slice(0,60);save();toast(`+${n} 🌰 ${why}`,'acorn');
+  P.filter(p=>isOpen(p)&&!beforeOpen.includes(p.id)).forEach(p=>{setTimeout(()=>SFX.play('unlock'),300);toast(`🔓 Đã mở khoá ${p.vi}!`,'celebrating')});
   if(level()>beforeL){const L=LEVELS[level()-1];setTimeout(()=>celebrate('Lên cấp '+level()+'!',`Bạn giờ là <b>${L.vi}</b> · ${L.en}`,'celebrating'),900)}
   afterChange();return true;
 }
@@ -213,11 +213,11 @@ function toggleMs(iid,mid){
   const after=ideaStage(i);
   if(after===3&&i.status!=='archived'){i.status='bloomed'}else if(i.status==='bloomed'&&after<3){i.status='growing'}
   save();
-  if(m.done)tick('ms1');
+  if(m.done){tick('ms1');SFX.play('pop')}
   if(after>before){
     if(after===3){if(!earn(30,'Ý tưởng nở hoa','b-'+iid,'bloom',5))afterChange();
       setTimeout(()=>celebrate('🌸 Nở hoa rồi!',`Bạn đã làm xong mọi bước của <b>"${esc(i.title)}"</b>. Hạt Dẻ tự hào về bạn lắm!`,'proud',{t:'Gieo ý tưởng tiếp',href:'garden.html#new'}),500)}
-    else{toast(after===1?'🌱 Hạt đã nảy mầm!':'🪴 Cây đang lớn!','sprout');afterChange()}
+    else{SFX.play('grow');toast(after===1?'🌱 Hạt đã nảy mầm!':'🪴 Cây đang lớn!','sprout');afterChange()}
   }else afterChange();
 }
 
@@ -260,6 +260,7 @@ function modal(html,{cls='',onClose}={}){
 const celeQ=[];
 function celebrate(title,html,pose='celebrating',cta){
   if(document.querySelector('dialog.cele[open]')){celeQ.push([title,html,pose,cta]);return}
+  SFX.play('fanfare');
   const d=modal(`<div class="ui-cele">${mascot(pose,150,'bounce')}<h2>${title}</h2><p>${html}</p>
    <div class="ui-row">${cta?`<a class="ui-btn main" href="${cta.href}">${cta.t}</a>`:''}<button class="ui-btn ${cta?'':'main'}" data-ok>Tuyệt!</button></div></div>`,{cls:'ui-sm cele',onClose:()=>{const n=celeQ.shift();if(n)setTimeout(()=>celebrate(...n),250)}});
   d.querySelector('[data-ok]').onclick=()=>d.close();return d;
@@ -285,14 +286,19 @@ function onboarding(){
 }
 
 /* ================= SETTINGS ================= */
+function sndBtn(){const b=document.getElementById('hdSnd');if(b){b.textContent=SFX.on()?'🔊':'🔇';b.setAttribute('aria-label',SFX.on()?'Tắt âm thanh':'Bật âm thanh');b.title=b.getAttribute('aria-label')}}
 function settings(){
   const d=modal(`<h2>⚙️ Cài đặt</h2>
    <div class="set-row"><div><b>Xem lại phần giới thiệu</b><br><small>4 bước làm quen với Hạt Dẻ</small></div><button class="ui-btn" id="sOb">Xem lại</button></div>
+   <div class="set-row"><div><b>Ngôn ngữ</b><br><small>Tiếng Việt / English</small></div><div class="seg" data-nosfx><button class="ui-btn ${HD_LANG==='vi'?'main':''}" data-lang="vi">VI</button><button class="ui-btn ${HD_LANG==='en'?'main':''}" data-lang="en">EN</button></div></div>
+   <div class="set-row"><div><b>Âm thanh</b><br><small>Tiếng bấm, nhặt hạt, mở khoá, lên cấp</small></div><label class="ui-switch"><input type="checkbox" id="sSnd" ${SFX.on()?'checked':''}><span></span></label></div>
    <div class="set-row"><div><b>Giảm chuyển động</b><br><small>Tắt hiệu ứng nhún, bay, chuyển cảnh</small></div><label class="ui-switch"><input type="checkbox" id="sCalm" ${G.calm?'checked':''}><span></span></label></div>
    <div class="set-row"><div><b>Dữ liệu của bạn</b><br><small>Chỉ lưu trên trình duyệt này, không gửi đi đâu.</small></div><button class="ui-btn" id="sReset">Chơi lại từ đầu</button></div>
    <div class="set-row"><div><b>Về Hạt Dẻ</b><br><small><a href="limits.html">Hạt Dẻ chưa giỏi</a> · <a href="character.html">Hồ sơ nhân vật</a> · <a href="behind.html">Behind the Acorn</a></small></div></div>
    <p class="set-note">Hạt Dẻ đang chạy ở <b>chế độ demo</b>: câu trả lời trong phần Trò chuyện dựng từ mẫu có sẵn, chưa kết nối AI thật.</p>`,{cls:'ui-sm'});
   d.querySelector('#sOb').onclick=()=>{d.close();setTimeout(onboarding,120)};
+  d.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==HD_LANG)setLang(b.dataset.lang)});
+  d.querySelector('#sSnd').onchange=e=>{SFX.set(e.target.checked);sndBtn();if(e.target.checked)SFX.play('chime')};
   d.querySelector('#sCalm').onchange=e=>{G.calm=e.target.checked;save();document.documentElement.classList.toggle('calm',G.calm)};
   const r=d.querySelector('#sReset');r.onclick=()=>{if(r.dataset.c){localStorage.removeItem(KEY);location.href='index.html'}else{r.dataset.c=1;r.textContent='Bấm lần nữa để xoá hết';r.classList.add('warn')}};
 }
@@ -312,6 +318,8 @@ document.documentElement.classList.toggle('calm',!!G.calm);
 document.addEventListener('DOMContentLoaded',()=>{
   dailySet();checkMissions();checkAch();renderBar();
   const s=document.getElementById('hdSet');if(s)s.onclick=settings;
+  const lg=document.getElementById('hdLang');if(lg){lg.innerHTML=HD_LANG==='en'?'<span>VI</span><b>EN</b>':'<b>VI</b><span>EN</span>';lg.onclick=()=>setLang(HD_LANG==='en'?'vi':'en')}
+  const sb=document.getElementById('hdSnd');if(sb){sb.onclick=()=>{SFX.set(!SFX.on());sndBtn();if(SFX.on())SFX.play('chime')};sndBtn()}
   addEventListener('hashchange',()=>{if(location.hash==='#hello')onboarding()});
   if(location.hash==='#hello')setTimeout(onboarding,200);
 });
