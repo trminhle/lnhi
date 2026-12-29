@@ -184,13 +184,13 @@ const TRY={
 
 /* ================= CORE LOOP DIAGRAM ================= */
 function loopArt(){
-  const st=[['Explore','Khám phá làng'],['Discover','Mở kiến thức'],['Create','Ghép, phát triển'],['Collect','Cất vào Sổ'],['Grow','Chăm ý tưởng lớn'],['Return','Quay lại lúc nào cũng được']];
+  const st=[['Explore','Khám phá làng'],['Discover','Mở kiến thức'],['Create','Ghép, phát triển'],['Collect','Cất vào Sổ'],['Grow','Chăm ý tưởng lớn'],['Return','Lúc nào cũng được']];
   const cx=210,cy=150,R=118,col=['#FFF0DC','#FFFBEA','#FDECEC','#F1F8F2','#EAF5EC','#F3EEFA'];
-  let s=`<svg viewBox="0 0 420 300" style="width:100%;height:auto;display:block;margin-top:6px" role="img" aria-label="Core loop: Explore, Discover, Create, Collect, Grow, Return">`;
+  let s=`<svg viewBox="-10 0 440 300" style="width:100%;height:auto;display:block;margin-top:6px" role="img" aria-label="Core loop: Explore, Discover, Create, Collect, Grow, Return">`;
   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${OL}" stroke-width="2.4" stroke-dasharray="5 7"/>`;
   s+=`<g transform="translate(${cx} ${cy})"><circle r="38" fill="#E6F2EA" stroke="${OL}" stroke-width="2.4"/><text y="-2" text-anchor="middle" font-size="22">🌱</text><text y="18" text-anchor="middle" font-family="Baloo 2, system-ui, sans-serif" font-weight="800" font-size="12" fill="${OL}">Ý tưởng</text></g>`;
   st.forEach(([a,b],i)=>{const ang=-Math.PI/2+i*Math.PI/3,x=cx+R*Math.cos(ang),y=cy+R*Math.sin(ang)*.95;
-    s+=`<g transform="translate(${x-54} ${y-22})"><rect width="108" height="44" rx="15" fill="${col[i]}" stroke="${OL}" stroke-width="2.4"/><text x="54" y="19" text-anchor="middle" font-family="Baloo 2, system-ui, sans-serif" font-weight="800" font-size="15" fill="${OL}">${i+1}. ${a}</text><text x="54" y="34" text-anchor="middle" font-size="9.5" fill="${OL}">${b}</text></g>`});
+    s+=`<g transform="translate(${x-60} ${y-22})"><rect width="120" height="44" rx="15" fill="${col[i]}" stroke="${OL}" stroke-width="2.4"/><text x="60" y="19" text-anchor="middle" font-family="Baloo 2, system-ui, sans-serif" font-weight="800" font-size="15" fill="${OL}">${i+1}. ${a}</text><text x="60" y="34" text-anchor="middle" font-size="9" fill="${OL}">${b}</text></g>`});
   return s+'</svg>';
 }
 
